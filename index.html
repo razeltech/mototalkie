@@ -2858,9 +2858,7 @@ details.setup-card:has(#skinsGrid){display:none}
       function buildJoinUrl(code) {
         const host = (window.location.hostname || "").toLowerCase();
         const isNativeContainer = Boolean(window.__ride)
-          || host === "app.mototalkie.local"
-          || host === "localhost"
-          || host === "127.0.0.1";
+          || host === "app.mototalkie.local";
         const base = window.__joinBaseUrl
           ? (window.__joinBaseUrl.replace(/\/$/, "") + "/")
           : (isNativeContainer ? "https://mototalkie.local:8765/" : window.location.href);
