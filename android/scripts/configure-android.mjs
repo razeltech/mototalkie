@@ -14,7 +14,18 @@ if (!fs.existsSync(path.join(root, "android"))) {
 fs.mkdirSync(javaDst, { recursive: true });
 for (const file of fs.readdirSync(javaSrc)) {
   if (file.endsWith(".java")) {
-    fs.copyFileSync(path.join(javaSrc, file), path.join(javaDst, file));
+    const src = fs.readFileSync(path.join(javaSrc, file), "utf8").replace(/^\uFEFF/, "");
+    fs.writeFileSync(path.join(javaDst, file), src, "utf8");
+  }
+}
+
+const rootGradlePath = path.join(root, "android", "build.gradle");
+if (fs.existsSync(rootGradlePath)) {
+  let gradle = fs.readFileSync(rootGradlePath, "utf8");
+  const mirror = 'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }';
+  if (!gradle.includes("maven-central.storage-download.googleapis.com")) {
+    gradle = gradle.replace(/mavenCentral\(\)/g, `${mirror}\n        mavenCentral()`);
+    fs.writeFileSync(rootGradlePath, gradle, "utf8");
   }
 }
 

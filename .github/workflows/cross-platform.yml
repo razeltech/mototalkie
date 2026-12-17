@@ -58,6 +58,9 @@ jobs:
         with:
           packages: platform-tools platforms;android-35 build-tools;35.0.0
 
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install Capacitor & configure Android project
         working-directory: android
         run: |
@@ -66,7 +69,7 @@ jobs:
 
       - name: Build Android Debug APK
         working-directory: android/android
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug --max-workers=2
 
       - name: Upload Android Debug APK
         uses: actions/upload-artifact@v4
