@@ -1,4 +1,4 @@
-﻿package com.razeltech.mototalkie;
+package com.razeltech.mototalkie;
 import android.app.*;
 import android.content.*;
 import android.content.pm.ServiceInfo;

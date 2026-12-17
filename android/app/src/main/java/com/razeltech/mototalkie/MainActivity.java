@@ -1,4 +1,4 @@
-﻿package com.razeltech.mototalkie;
+package com.razeltech.mototalkie;
 import android.os.Bundle;
 import com.getcapacitor.BridgeActivity;
 

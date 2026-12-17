@@ -1,4 +1,4 @@
-﻿package com.razeltech.mototalkie;
+package com.razeltech.mototalkie;
 import java.io.*;
 import java.net.*;
 import java.security.MessageDigest;
