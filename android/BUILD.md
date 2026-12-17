@@ -1,4 +1,4 @@
-﻿# Android Build Guide
+# Android Build Guide
 
 ## Prerequisites
 - Node.js 20+
