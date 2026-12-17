@@ -2825,7 +2825,13 @@ details.setup-card:has(#skinsGrid){display:none}
       // 5. QR CODE GENERATOR & CAMERA QR SCANNER
       // =========================================================================
       function buildJoinUrl(code) {
-        const joinUrl = new URL(window.location.href);
+        const host = (window.location.hostname || "").toLowerCase();
+        const isNativeContainer = Boolean(window.__ride)
+          || host === "app.mototalkie.local"
+          || host === "localhost"
+          || host === "127.0.0.1";
+        const base = isNativeContainer ? "https://razeltech.github.io/mototalkie/" : window.location.href;
+        const joinUrl = new URL(base);
         joinUrl.searchParams.set("join", code);
         return joinUrl.toString();
       }
@@ -5269,7 +5275,7 @@ details.setup-card:has(#skinsGrid){display:none}
         document.getElementById("offlineJoinDetails").open = !navigator.onLine;
         showScreen("JOIN");
         setAppTab("RADIO");
-        showBanner(`CH-${qrJoinCode} DETECTED — TAP LOCK TO JOIN`, false);
+        showBanner(`Group ${qrJoinCode} ready — tap Join`, false);
       }
 
       renderChannelDeck();
