@@ -1626,6 +1626,14 @@ details.setup-card:has(#skinsGrid){display:none}
 .onboard-sub{font-size:13px;line-height:1.45;color:var(--text-muted);max-width:290px}
 .onboard-btn{width:100%;min-height:46px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:700;cursor:pointer}
 .onboard-err{font-size:11px;font-weight:600;color:#dc2626;min-height:14px}
+.splash-overlay{position:absolute;inset:0;z-index:120;background:var(--bg-app);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:opacity 0.24s ease;pointer-events:auto}
+.splash-overlay.fading{opacity:0;pointer-events:none}
+.splash-icon{width:76px;height:76px;border-radius:18px;border:1px solid var(--border-card);box-shadow:0 10px 26px rgba(0,0,0,0.12);background:var(--bg-card)}
+.splash-title{font-size:24px;font-weight:800;color:var(--text-main);letter-spacing:-0.02em}
+.splash-sub{font-size:12px;font-weight:600;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase}
+.splash-bar{width:96px;height:3px;border-radius:999px;background:var(--border-card);overflow:hidden;margin-top:4px}
+.splash-bar::after{content:"";display:block;width:46%;height:100%;border-radius:999px;background:var(--accent);animation:splashSlide 0.85s ease-in-out infinite alternate}
+@keyframes splashSlide{0%{transform:translateX(-15%)}100%{transform:translateX(130%)}}
 .ptt-stage{min-height:140px;gap:8px}
 .quick-voice-bar{margin:6px 12px 0;padding:4px 8px;border-radius:11px!important}
 .voice-bar-label{font-size:12px!important;font-weight:600!important;letter-spacing:0!important}
@@ -1636,6 +1644,14 @@ details.setup-card:has(#skinsGrid){display:none}
 
   <main id="chassisRoot" class="app-shell">
     <h1 class="visually-hidden">MotoTalkie Tactical Radio Intercom</h1>
+
+    <!-- LAUNCH SPLASH SCREEN -->
+    <div id="splashOverlay" class="splash-overlay" role="status" aria-label="Loading MotoTalkie">
+      <img src="icon.svg" alt="MotoTalkie" class="splash-icon" width="76" height="76" />
+      <div class="splash-title">MotoTalkie</div>
+      <div class="splash-sub">Group Radio Intercom</div>
+      <div class="splash-bar" aria-hidden="true"></div>
+    </div>
 
     <!-- FIRST-TIME INTRO & UNIT SETUP OVERLAY -->
     <section id="onboardingOverlay" class="onboard-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
@@ -1927,6 +1943,9 @@ details.setup-card:has(#skinsGrid){display:none}
           <div id="activeQrDrawer" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border-card);">
             <div id="hostQrBox" class="qr-box"></div>
             <span id="hostQrUrlText" class="mono" style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;word-break:break-all;"></span>
+            <div id="hostCertHint" class="hidden" style="font-size:10px;color:var(--text-dim);text-align:center;line-height:1.35;">
+              Mobile browser prompt? Tap <strong>Advanced &rarr; Proceed</strong> once, or copy CA: <button type="button" id="btnCopyCertUrl" class="mini-btn" style="min-height:22px;padding:0 6px;font-size:10px!important;">CA Cert URL</button>
+            </div>
             <details id="offlineHostDetails" style="width:100%;border-top:1px solid var(--border-card);padding-top:8px;">
               <summary class="mono" style="cursor:pointer;font-size:10px;font-weight:800;color:var(--accent-text);">
                 Connect without internet
@@ -2226,16 +2245,20 @@ details.setup-card:has(#skinsGrid){display:none}
 
   <script>
     /* Android app: use the built-in hub */
-    if (window.Capacitor && window.Capacitor.getPlatform() === "android") {
-      window.__ride = window.Capacitor.registerPlugin("Ride");
-      window.__hubUrl = "ws://127.0.0.1:8765";
-      window.__joinBaseUrl = "https://mototalkie.local:8765";
-      window.__advertise = (code) => window.__ride.advertise({ code });
-      if (typeof window.__ride.getLanIp === "function") {
-        Promise.resolve(window.__ride.getLanIp()).then((res) => {
-          const ip = typeof res === "string" ? res : (res && res.ip);
-          if (ip && ip !== "127.0.0.1") window.__joinBaseUrl = "https://" + ip + ":8765";
-        }).catch(() => {});
+    if (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android") {
+      const ridePlugin = (window.Capacitor.Plugins && window.Capacitor.Plugins.Ride)
+        || (typeof window.Capacitor.registerPlugin === "function" ? window.Capacitor.registerPlugin("Ride") : null);
+      if (ridePlugin) {
+        window.__ride = ridePlugin;
+        window.__hubUrl = "ws://127.0.0.1:8765";
+        window.__joinBaseUrl = "https://mototalkie.local:8765";
+        window.__advertise = (code) => window.__ride.advertise({ code });
+        if (typeof window.__ride.getLanIp === "function") {
+          Promise.resolve(window.__ride.getLanIp()).then((res) => {
+            const ip = typeof res === "string" ? res : (res && res.ip);
+            if (ip && ip !== "127.0.0.1") window.__joinBaseUrl = "https://" + ip + ":8765";
+          }).catch(() => {});
+        }
       }
     }
   </script>
@@ -2597,7 +2620,7 @@ details.setup-card:has(#skinsGrid){display:none}
 
       el.btnPwaDismiss.addEventListener("click", () => el.pwaInstallBanner.classList.add("hidden"));
 
-      if ("serviceWorker" in navigator) {
+      if ("serviceWorker" in navigator && !window.Capacitor && !window.__ride) {
         navigator.serviceWorker.register("./sw.js").then((reg) => reg.update().catch(() => {})).catch(() => {});
         let refreshing = false;
         navigator.serviceWorker.addEventListener("controllerchange", () => {
@@ -5237,19 +5260,27 @@ details.setup-card:has(#skinsGrid){display:none}
           if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close";
           renderChannelDeck();
 
-          const applyQrDisplay = (url) => {
+          const hostCertHint = document.getElementById("hostCertHint");
+          const btnCopyCertUrl = document.getElementById("btnCopyCertUrl");
+          const applyQrDisplay = (url, lanIp) => {
             renderQrInto(el.hostQrBox, url, 144);
             const qrUrlLabel = document.getElementById("hostQrUrlText");
             if (qrUrlLabel) qrUrlLabel.textContent = url;
+            if (hostCertHint && lanIp && lanIp !== "127.0.0.1") {
+              hostCertHint.classList.remove("hidden");
+              if (btnCopyCertUrl) {
+                btnCopyCertUrl.onclick = () => copyStringSafely(`http://${lanIp}:8765/mototalkie-ca.cer`, "CA CERT URL");
+              }
+            }
           };
-          applyQrDisplay(buildJoinUrl(state.rideCode));
+          applyQrDisplay(buildJoinUrl(state.rideCode), "");
           if (window.__ride && typeof window.__ride.getLanIp === "function") {
             Promise.resolve(window.__ride.getLanIp()).then((res) => {
               const ip = typeof res === "string" ? res : (res && typeof res.ip === "string" ? res.ip : "");
               if (ip && ip !== "127.0.0.1") {
                 window.__joinBaseUrl = `https://${ip}:8765`;
                 if (state.role === "HOST" && state.rideCode) {
-                  applyQrDisplay(buildJoinUrl(state.rideCode));
+                  applyQrDisplay(buildJoinUrl(state.rideCode), ip);
                 }
               }
             }).catch(() => {});
@@ -5377,6 +5408,14 @@ new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=
       chatFeed.scrollTop = chatFeed.scrollHeight;
     }
   });
+
+  const splashOverlay = $("splashOverlay");
+  if (splashOverlay) {
+    setTimeout(() => {
+      splashOverlay.classList.add("fading");
+      setTimeout(() => splashOverlay.classList.add("hidden"), 260);
+    }, 650);
+  }
 
   /* saved name & first-time onboarding */
   const setName = v => { name.value = v; name.dispatchEvent(new Event("input")); $("nameSet").value = name.value; };
