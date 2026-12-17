@@ -1,0 +1,11 @@
+{
+  "appId": "com.razeltech.mototalkie",
+  "appName": "MotoTalkie",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
