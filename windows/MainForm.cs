@@ -67,6 +67,15 @@ public sealed class MainForm : Form
         Height = 820;
         MinimumSize = new Size(380, 660);
         StartPosition = FormStartPosition.CenterScreen;
+        try
+        {
+            var exePath = Environment.ProcessPath ?? Application.ExecutablePath;
+            if (!string.IsNullOrEmpty(exePath))
+            {
+                Icon = Icon.ExtractAssociatedIcon(exePath);
+            }
+        }
+        catch { }
         Controls.Add(_webView);
 
         Load += OnFormLoadAsync;

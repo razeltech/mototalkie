@@ -35,11 +35,26 @@ if (!fs.existsSync(p12Path)) {
   }
 }
 
+const resSrc = path.join(root, "app", "src", "main", "res");
+const resDst = path.join(root, "android", "app", "src", "main", "res");
+
 fs.mkdirSync(javaDst, { recursive: true });
 for (const file of fs.readdirSync(javaSrc)) {
   if (file.endsWith(".java")) {
     const src = fs.readFileSync(path.join(javaSrc, file), "utf8").replace(/^\uFEFF/, "");
     fs.writeFileSync(path.join(javaDst, file), src, "utf8");
+  }
+}
+
+if (fs.existsSync(resSrc)) {
+  for (const sub of fs.readdirSync(resSrc)) {
+    const srcDir = path.join(resSrc, sub);
+    if (!fs.statSync(srcDir).isDirectory()) continue;
+    const dstDir = path.join(resDst, sub);
+    fs.mkdirSync(dstDir, { recursive: true });
+    for (const file of fs.readdirSync(srcDir)) {
+      fs.copyFileSync(path.join(srcDir, file), path.join(dstDir, file));
+    }
   }
 }
 

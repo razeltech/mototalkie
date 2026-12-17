@@ -8,6 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>MotoTalkie</AssemblyName>
     <RootNamespace>MotoTalkie.Windows</RootNamespace>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <EnableComHosting>false</EnableComHosting>
   </PropertyGroup>
 

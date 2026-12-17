@@ -134,8 +134,10 @@ public class RidePlugin extends Plugin {
   @PluginMethod public void getJoinUrl(PluginCall call) {
     String c = call.getString("code", "");
     String suffix = (c != null && !c.isEmpty()) ? ("?join=" + c) : "";
+    InetAddress ip = getPreferredLanIpv4();
+    String host = (ip != null) ? ip.getHostAddress() : LOCAL_DOMAIN;
     JSObject out = new JSObject();
-    out.put("url", "https://" + LOCAL_DOMAIN + ":" + HUB_PORT + "/" + suffix);
+    out.put("url", "https://" + host + ":" + HUB_PORT + "/" + suffix);
     call.resolve(out);
   }
 

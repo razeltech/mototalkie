@@ -4,8 +4,11 @@ import android.content.Context;
 import android.content.res.AssetManager;
 import android.os.Build;
 import java.io.*;
+import java.math.BigInteger;
 import java.net.*;
 import java.security.*;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.*;
@@ -16,14 +19,120 @@ public class Hub {
   private static class Client { OutputStream out; String id, code; boolean host; }
   private final Set<Client> clients = ConcurrentHashMap.newKeySet();
   private final Context appContext;
-  private final SSLSocketFactory sslFactory;
+  private volatile SSLSocketFactory sslFactory;
+  private volatile String sslIpsSignature = "";
 
   public Hub(Context context) {
     this.appContext = context.getApplicationContext();
-    this.sslFactory = loadSslFactory(this.appContext);
+    this.sslFactory = getOrRefreshSslFactory();
   }
 
-  private static SSLSocketFactory loadSslFactory(Context ctx) {
+  private static byte[] derTag(int tag, byte[] content) {
+    ByteArrayOutputStream b = new ByteArrayOutputStream();
+    b.write(tag);
+    int len = content.length;
+    if (len < 128) b.write(len);
+    else if (len < 256) { b.write(0x81); b.write(len); }
+    else if (len < 65536) { b.write(0x82); b.write(len >> 8); b.write(len); }
+    else { b.write(0x83); b.write(len >> 16); b.write(len >> 8); b.write(len); }
+    b.write(content, 0, content.length);
+    return b.toByteArray();
+  }
+
+  private static byte[] derCat(byte[]... parts) {
+    ByteArrayOutputStream b = new ByteArrayOutputStream();
+    for (byte[] p : parts) b.write(p, 0, p.length);
+    return b.toByteArray();
+  }
+
+  private static byte[] derBitString(byte[] data) {
+    byte[] padded = new byte[data.length + 1];
+    System.arraycopy(data, 0, padded, 1, data.length);
+    return derTag(0x03, padded);
+  }
+
+  private static List<InetAddress> collectLocalIpv4s() {
+    List<InetAddress> out = new ArrayList<>();
+    try {
+      out.add(InetAddress.getByName("127.0.0.1"));
+      for (NetworkInterface nif : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+        if (!nif.isUp() || nif.isLoopback()) continue;
+        for (InterfaceAddress ia : nif.getInterfaceAddresses()) {
+          InetAddress addr = ia.getAddress();
+          if (addr instanceof Inet4Address && !addr.isLinkLocalAddress() && !out.contains(addr)) {
+            out.add(addr);
+          }
+        }
+      }
+    } catch (Exception ignored) {}
+    return out;
+  }
+
+  private synchronized SSLSocketFactory getOrRefreshSslFactory() {
+    List<InetAddress> ips = collectLocalIpv4s();
+    StringBuilder sigBuilder = new StringBuilder();
+    for (InetAddress ip : ips) sigBuilder.append(ip.getHostAddress()).append(';');
+    String sig = sigBuilder.toString();
+    if (sslFactory != null && sig.equals(sslIpsSignature)) return sslFactory;
+
+    try {
+      KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");
+      kpg.initialize(2048);
+      KeyPair kp = kpg.generateKeyPair();
+
+      byte[] version = derTag(0xa0, derTag(0x02, BigInteger.valueOf(2).toByteArray()));
+      byte[] serial = derTag(0x02, new BigInteger(63, new SecureRandom()).abs().add(BigInteger.ONE).toByteArray());
+      byte[] sigAlg = derTag(0x30, derCat(
+          derTag(0x06, new byte[] { 0x2a, (byte) 0x86, 0x48, (byte) 0x86, (byte) 0xf7, 0x0d, 0x01, 0x01, 0x0b }),
+          new byte[] { 0x05, 0x00 }
+      ));
+      byte[] cnAtv = derTag(0x30, derCat(derTag(0x06, new byte[] { 0x55, 0x04, 0x03 }), derTag(0x0c, "mototalkie.local".getBytes("UTF-8"))));
+      byte[] name = derTag(0x30, derTag(0x31, cnAtv));
+      byte[] validity = derTag(0x30, derCat(
+          derTag(0x17, "240101000000Z".getBytes("US-ASCII")),
+          derTag(0x17, "360101000000Z".getBytes("US-ASCII"))
+      ));
+
+      ByteArrayOutputStream sanSeq = new ByteArrayOutputStream();
+      for (String d : Arrays.asList("mototalkie.local", "localhost")) {
+        byte[] raw = derTag(0x82, d.getBytes("US-ASCII"));
+        sanSeq.write(raw, 0, raw.length);
+      }
+      for (InetAddress ip : ips) {
+        byte[] raw = derTag(0x87, ip.getAddress());
+        sanSeq.write(raw, 0, raw.length);
+      }
+      byte[] extSan = derTag(0x30, derCat(derTag(0x06, new byte[] { 0x55, 0x1d, 0x11 }), derTag(0x04, derTag(0x30, sanSeq.toByteArray()))));
+      byte[] extBc = derTag(0x30, derCat(derTag(0x06, new byte[] { 0x55, 0x1d, 0x13 }), new byte[] { 0x01, 0x01, (byte) 0xff }, derTag(0x04, derTag(0x30, new byte[0]))));
+      byte[] exts = derTag(0xa3, derTag(0x30, derCat(extBc, extSan)));
+
+      byte[] tbs = derTag(0x30, derCat(version, serial, sigAlg, name, validity, name, kp.getPublic().getEncoded(), exts));
+      Signature signer = Signature.getInstance("SHA256withRSA");
+      signer.initSign(kp.getPrivate());
+      signer.update(tbs);
+      byte[] certDer = derTag(0x30, derCat(tbs, sigAlg, derBitString(signer.sign())));
+      X509Certificate cert = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(certDer));
+
+      KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
+      char[] pass = "mototalkie".toCharArray();
+      ks.load(null, null);
+      ks.setKeyEntry("mototalkie", kp.getPrivate(), pass, new java.security.cert.Certificate[] { cert });
+      KeyManagerFactory kmf = KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+      kmf.init(ks, pass);
+      SSLContext sc = SSLContext.getInstance("TLS");
+      sc.init(kmf.getKeyManagers(), null, null);
+      this.sslFactory = sc.getSocketFactory();
+      this.sslIpsSignature = sig;
+      return this.sslFactory;
+    } catch (Exception e) {
+      android.util.Log.w("RideHub", "Dynamic TLS generation failed, trying bundled cert: " + e.getMessage());
+      SSLSocketFactory fallback = loadBundledSslFactory(appContext);
+      if (fallback != null) this.sslFactory = fallback;
+      return this.sslFactory;
+    }
+  }
+
+  private static SSLSocketFactory loadBundledSslFactory(Context ctx) {
     try {
       int resId = ctx.getResources().getIdentifier("mototalkie_lan", "raw", ctx.getPackageName());
       if (resId == 0) return null;
@@ -163,14 +272,22 @@ public class Hub {
 
       InputStream inStream;
       OutputStream outStream;
-      if (first == 0x16 && sslFactory != null) {
-        String host = rawSock.getInetAddress() != null ? rawSock.getInetAddress().getHostAddress() : "mototalkie.local";
-        SSLSocket sslSock = (SSLSocket) sslFactory.createSocket(new PrefixedSocket(rawSock, first), host, rawSock.getPort(), true);
-        sslSock.setUseClientMode(false);
-        sslSock.startHandshake();
-        activeSock = sslSock;
-        inStream = sslSock.getInputStream();
-        outStream = sslSock.getOutputStream();
+      if (first == 0x16) {
+        SSLSocketFactory sf = getOrRefreshSslFactory();
+        if (sf != null) {
+          String host = rawSock.getInetAddress() != null ? rawSock.getInetAddress().getHostAddress() : "mototalkie.local";
+          SSLSocket sslSock = (SSLSocket) sf.createSocket(new PrefixedSocket(rawSock, first), host, rawSock.getPort(), true);
+          sslSock.setUseClientMode(false);
+          sslSock.startHandshake();
+          activeSock = sslSock;
+          inStream = sslSock.getInputStream();
+          outStream = sslSock.getOutputStream();
+        } else {
+          PushbackInputStream pb = new PushbackInputStream(rawIn, 1);
+          pb.unread(first);
+          inStream = pb;
+          outStream = rawSock.getOutputStream();
+        }
       } else {
         PushbackInputStream pb = new PushbackInputStream(rawIn, 1);
         pb.unread(first);

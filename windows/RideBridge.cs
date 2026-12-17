@@ -44,7 +44,8 @@ public sealed class RideBridge
     {
         var clean = string.IsNullOrWhiteSpace(code) ? "" : code.Trim();
         var suffix = string.IsNullOrEmpty(clean) ? "" : $"?join={Uri.EscapeDataString(clean)}";
-        return $"https://{LanNetwork.LocalDomain}:{_hubPort}/{suffix}";
+        var host = LanNetwork.GetPreferredLanIpv4()?.ToString() ?? LanNetwork.LocalDomain;
+        return $"https://{host}:{_hubPort}/{suffix}";
     }
 
     public string GetLanIp()
