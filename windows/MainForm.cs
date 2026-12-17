@@ -57,12 +57,14 @@ public sealed class MainForm : Form
     private readonly LanNetwork _lan = new();
     private readonly RideBridge _bridge;
     private readonly WebView2 _webView = new() { Dock = DockStyle.Fill };
+    private readonly Panel _splashPanel = new() { Dock = DockStyle.Fill, BackColor = Color.FromArgb(242, 242, 247) };
 
     public MainForm()
     {
         _bridge = new RideBridge(_discovery, _lan, 8765);
 
         Text = "MotoTalkie — Tactical Radio Intercom";
+        BackColor = Color.FromArgb(242, 242, 247);
         Width = 460;
         Height = 820;
         MinimumSize = new Size(380, 660);
@@ -76,10 +78,70 @@ public sealed class MainForm : Form
             }
         }
         catch { }
+
+        BuildSplashOverlay();
         Controls.Add(_webView);
+        Controls.Add(_splashPanel);
+        _splashPanel.BringToFront();
 
         Load += OnFormLoadAsync;
         FormClosed += OnFormClosed;
+    }
+
+    private void BuildSplashOverlay()
+    {
+        var layout = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            ColumnCount = 1,
+            RowCount = 4,
+            BackColor = Color.Transparent
+        };
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 42F));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        layout.RowStyles.Add(new RowStyle(SizeType.Percent, 58F));
+
+        Image? splashImg = null;
+        if (EmbeddedAssets.TryRead("/icon-192.png", out var pngBytes, out _))
+        {
+            try
+            {
+                using var ms = new MemoryStream(pngBytes);
+                splashImg = Image.FromStream(ms);
+            }
+            catch { }
+        }
+
+        var pic = new PictureBox
+        {
+            Size = new Size(76, 76),
+            SizeMode = PictureBoxSizeMode.Zoom,
+            Anchor = AnchorStyles.None,
+            Image = splashImg
+        };
+        var title = new Label
+        {
+            Text = "MotoTalkie",
+            AutoSize = true,
+            Anchor = AnchorStyles.None,
+            Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(28, 28, 30),
+            Margin = new Padding(0, 12, 0, 2)
+        };
+        var sub = new Label
+        {
+            Text = "GROUP RADIO INTERCOM",
+            AutoSize = true,
+            Anchor = AnchorStyles.None,
+            Font = new Font("Segoe UI", 8.5F, FontStyle.Bold),
+            ForeColor = Color.FromArgb(108, 108, 112)
+        };
+
+        layout.Controls.Add(pic, 0, 1);
+        layout.Controls.Add(title, 0, 2);
+        layout.Controls.Add(sub, 0, 3);
+        _splashPanel.Controls.Add(layout);
     }
 
     private async void OnFormLoadAsync(object? sender, EventArgs e)
@@ -90,11 +152,10 @@ public sealed class MainForm : Form
             _discovery.StartAdvertisingLoop();
             _lan.StartMdnsResponder();
 
-            var wwwroot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
-            if (!Directory.Exists(wwwroot) || !File.Exists(Path.Combine(wwwroot, "index.html")))
+            if (!EmbeddedAssets.TryRead("/index.html", out _, out _))
             {
                 MessageBox.Show(
-                    "PWA bundle missing in wwwroot/. Run scripts/sync-pwa.ps1 before building.",
+                    "Embedded PWA bundle missing. Run scripts/sync-pwa.ps1 before building.",
                     "MotoTalkie",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
@@ -122,11 +183,31 @@ public sealed class MainForm : Form
                 }
             };
 
-            core.SetVirtualHostNameToFolderMapping(
-                VirtualHost,
-                wwwroot,
-                CoreWebView2HostResourceAccessKind.Allow
-            );
+            core.AddWebResourceRequestedFilter($"https://{VirtualHost}/*", CoreWebView2WebResourceContext.All);
+            core.WebResourceRequested += (_, args) =>
+            {
+                if (!Uri.TryCreate(args.Request.Uri, UriKind.Absolute, out var uri)) return;
+                if (!string.Equals(uri.Host, VirtualHost, StringComparison.OrdinalIgnoreCase)) return;
+
+                if (EmbeddedAssets.TryRead(uri.AbsolutePath, out var bytes, out var mime))
+                {
+                    var ms = new MemoryStream(bytes);
+                    args.Response = core.Environment.CreateWebResourceResponse(
+                        ms, 200, "OK", $"Content-Type: {mime}\r\nCache-Control: no-cache");
+                }
+                else
+                {
+                    var ms = new MemoryStream(System.Text.Encoding.UTF8.GetBytes("Not Found"));
+                    args.Response = core.Environment.CreateWebResourceResponse(ms, 404, "Not Found", "Content-Type: text/plain");
+                }
+            };
+            core.NavigationCompleted += (_, _) =>
+            {
+                if (!_splashPanel.IsDisposed && _splashPanel.Visible)
+                {
+                    _splashPanel.Visible = false;
+                }
+            };
             core.AddHostObjectToScript("ride", _bridge);
             await core.AddScriptToExecuteOnDocumentCreatedAsync(BridgeInitScript).ConfigureAwait(true);
 

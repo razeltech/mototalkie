@@ -69,12 +69,48 @@ public sealed class LanNetwork : IDisposable
         return list;
     }
 
-    public static X509Certificate2 CreateLocalTlsCertificate()
+    public static (X509Certificate2 serverCert, byte[] caCerBytes) CreateLocalTlsCertificateBundle()
     {
-        using var rsa = RSA.Create(2048);
+        var certDir = Path.Combine(AppContext.BaseDirectory, "WebView2Data", "certs");
+        Directory.CreateDirectory(certDir);
+        var caPfxPath = Path.Combine(certDir, "mototalkie-ca.pfx");
+        var caCerPath = Path.Combine(certDir, "mototalkie-ca.cer");
+
+        X509Certificate2 caCert;
+        if (File.Exists(caPfxPath))
+        {
+            try
+            {
+                caCert = X509CertificateLoader.LoadPkcs12FromFile(caPfxPath, ReadOnlySpan<char>.Empty, X509KeyStorageFlags.Exportable);
+                if (caCert.NotAfter < DateTime.UtcNow.AddDays(30))
+                {
+                    caCert.Dispose();
+                    caCert = CreateAndSaveLocalRootCa(caPfxPath, caCerPath);
+                }
+            }
+            catch
+            {
+                caCert = CreateAndSaveLocalRootCa(caPfxPath, caCerPath);
+            }
+        }
+        else
+        {
+            caCert = CreateAndSaveLocalRootCa(caPfxPath, caCerPath);
+        }
+
+        byte[] caCerBytes = caCert.Export(X509ContentType.Cert);
+        if (!File.Exists(caCerPath))
+        {
+            try { File.WriteAllBytes(caCerPath, caCerBytes); } catch { }
+        }
+        var caBytesCopy = caCerBytes.ToArray();
+        var caThumb = caCert.Thumbprint;
+        _ = Task.Run(() => TryEnsureUserRootTrust(caThumb, caBytesCopy));
+
+        using var leafRsa = RSA.Create(2048);
         var req = new CertificateRequest(
             $"CN={LocalDomain}",
-            rsa,
+            leafRsa,
             HashAlgorithmName.SHA256,
             RSASignaturePadding.Pkcs1
         );
@@ -96,9 +132,56 @@ public sealed class LanNetwork : IDisposable
         req.CertificateExtensions.Add(san.Build());
 
         var now = DateTimeOffset.UtcNow;
-        using var ephemeral = req.CreateSelfSigned(now.AddMinutes(-5), now.AddDays(365));
-        var pfxBytes = ephemeral.Export(X509ContentType.Pfx);
-        return X509CertificateLoader.LoadPkcs12(pfxBytes, ReadOnlySpan<char>.Empty, X509KeyStorageFlags.Exportable);
+        byte[] serial = RandomNumberGenerator.GetBytes(12);
+        serial[0] &= 0x7F;
+        using var signedLeaf = req.Create(caCert, now.AddMinutes(-5), now.AddDays(365), serial);
+        using var leafWithKey = signedLeaf.CopyWithPrivateKey(leafRsa);
+        var pfxBytes = leafWithKey.Export(X509ContentType.Pfx);
+        var serverCert = X509CertificateLoader.LoadPkcs12(pfxBytes, ReadOnlySpan<char>.Empty, X509KeyStorageFlags.Exportable);
+        caCert.Dispose();
+        return (serverCert, caCerBytes);
+    }
+
+    private static X509Certificate2 CreateAndSaveLocalRootCa(string caPfxPath, string caCerPath)
+    {
+        using var caRsa = RSA.Create(2048);
+        var caReq = new CertificateRequest(
+            "CN=MotoTalkie Local Root CA, O=RazelTech",
+            caRsa,
+            HashAlgorithmName.SHA256,
+            RSASignaturePadding.Pkcs1
+        );
+        caReq.CertificateExtensions.Add(new X509BasicConstraintsExtension(true, true, 1, true));
+        caReq.CertificateExtensions.Add(new X509KeyUsageExtension(X509KeyUsageFlags.KeyCertSign | X509KeyUsageFlags.CrlSign | X509KeyUsageFlags.DigitalSignature, true));
+        caReq.CertificateExtensions.Add(new X509SubjectKeyIdentifierExtension(caReq.PublicKey, false));
+
+        var now = DateTimeOffset.UtcNow;
+        using var ca = caReq.CreateSelfSigned(now.AddMinutes(-5), now.AddYears(10));
+        var pfx = ca.Export(X509ContentType.Pfx);
+        File.WriteAllBytes(caPfxPath, pfx);
+        File.WriteAllBytes(caCerPath, ca.Export(X509ContentType.Cert));
+        return X509CertificateLoader.LoadPkcs12(pfx, ReadOnlySpan<char>.Empty, X509KeyStorageFlags.Exportable);
+    }
+
+    private static void TryEnsureUserRootTrust(string thumbprint, byte[] caCerBytes)
+    {
+        if (!Environment.UserInteractive) return;
+        if (string.Equals(Environment.GetEnvironmentVariable("MOTOTALKIE_SKIP_ROOT_STORE"), "1", StringComparison.Ordinal)) return;
+        try
+        {
+            using var store = new X509Store(StoreName.Root, StoreLocation.CurrentUser);
+            store.Open(OpenFlags.ReadWrite);
+            var existing = store.Certificates.Find(X509FindType.FindByThumbprint, thumbprint, false);
+            if (existing.Count == 0)
+            {
+                using var pubOnly = X509CertificateLoader.LoadCertificate(caCerBytes);
+                store.Add(pubOnly);
+            }
+        }
+        catch
+        {
+            // User declined prompt or store unavailable; HTTPS still works with manual browser exception
+        }
     }
 
     public void SetMdnsAdvertising(bool enabled)

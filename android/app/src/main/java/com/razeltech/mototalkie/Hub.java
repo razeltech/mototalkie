@@ -21,6 +21,7 @@ public class Hub {
   private final Context appContext;
   private volatile SSLSocketFactory sslFactory;
   private volatile String sslIpsSignature = "";
+  private volatile byte[] currentCertDer = null;
 
   public Hub(Context context) {
     this.appContext = context.getApplicationContext();
@@ -111,6 +112,7 @@ public class Hub {
       signer.initSign(kp.getPrivate());
       signer.update(tbs);
       byte[] certDer = derTag(0x30, derCat(tbs, sigAlg, derBitString(signer.sign())));
+      this.currentCertDer = certDer;
       X509Certificate cert = (X509Certificate) CertificateFactory.getInstance("X.509").generateCertificate(new ByteArrayInputStream(certDer));
 
       KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
@@ -195,6 +197,17 @@ public class Hub {
       out.write(body);
       out.flush();
       return;
+    }
+    if ("/mototalkie-ca.cer".equals(clean)) {
+      getOrRefreshSslFactory();
+      byte[] cert = currentCertDer;
+      if (cert != null) {
+        String hdr = "HTTP/1.1 200 OK\r\nContent-Type: application/x-x509-ca-cert\r\nContent-Length: " + cert.length + "\r\nCache-Control: no-cache\r\nConnection: close\r\n\r\n";
+        out.write(hdr.getBytes("UTF-8"));
+        if (!"HEAD".equals(method)) out.write(cert);
+        out.flush();
+        return;
+      }
     }
     String assetPath = "public" + clean;
     AssetManager assets = appContext.getAssets();

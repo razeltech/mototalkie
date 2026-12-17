@@ -87,17 +87,16 @@ public sealed class HubServer : IDisposable
 
     private readonly ConcurrentDictionary<ClientSession, byte> _clients = new();
     private readonly CancellationTokenSource _cts = new();
-    private readonly string _wwwroot;
     private readonly X509Certificate2 _tlsCert;
+    private readonly byte[] _caCerBytes;
     private TcpListener? _listener;
 
     public int Port { get; }
 
-    public HubServer(int port = 8765, string? wwwroot = null)
+    public HubServer(int port = 8765)
     {
         Port = port;
-        _wwwroot = Path.GetFullPath(wwwroot ?? Path.Combine(AppContext.BaseDirectory, "wwwroot"));
-        _tlsCert = LanNetwork.CreateLocalTlsCertificate();
+        (_tlsCert, _caCerBytes) = LanNetwork.CreateLocalTlsCertificateBundle();
     }
 
     public void Start()
@@ -236,25 +235,27 @@ public sealed class HubServer : IDisposable
         try { cleanPath = Uri.UnescapeDataString(cleanPath); } catch { cleanPath = "/"; }
         if (string.IsNullOrEmpty(cleanPath) || cleanPath == "/") cleanPath = "/index.html";
 
-        string rel = cleanPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-        string full = Path.GetFullPath(Path.Combine(_wwwroot, rel));
-        if (!full.StartsWith(_wwwroot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
-            && !string.Equals(full, Path.Combine(_wwwroot, "index.html"), StringComparison.OrdinalIgnoreCase))
+        if (cleanPath.Contains("..", StringComparison.Ordinal))
         {
             await WriteHttpResponseAsync(stream, "403 Forbidden", "text/plain; charset=utf-8",
                 Encoding.UTF8.GetBytes("Forbidden"), headOnly: method == "HEAD", ct).ConfigureAwait(false);
             return;
         }
 
-        if (!File.Exists(full))
+        if (string.Equals(cleanPath, "/mototalkie-ca.cer", StringComparison.OrdinalIgnoreCase))
+        {
+            await WriteHttpResponseAsync(stream, "200 OK", "application/x-x509-ca-cert",
+                _caCerBytes, headOnly: method == "HEAD", ct).ConfigureAwait(false);
+            return;
+        }
+
+        if (!EmbeddedAssets.TryRead(cleanPath, out byte[] body, out string contentType))
         {
             await WriteHttpResponseAsync(stream, "404 Not Found", "text/plain; charset=utf-8",
                 Encoding.UTF8.GetBytes("Not Found"), headOnly: method == "HEAD", ct).ConfigureAwait(false);
             return;
         }
 
-        byte[] body = await File.ReadAllBytesAsync(full, ct).ConfigureAwait(false);
-        string contentType = GetMimeType(Path.GetExtension(full));
         await WriteHttpResponseAsync(stream, "200 OK", contentType, body, headOnly: method == "HEAD", ct).ConfigureAwait(false);
     }
 
