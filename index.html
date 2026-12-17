@@ -3975,14 +3975,19 @@ details.setup-card:has(#skinsGrid){display:none}
           const callsign = (departed && departed.callsign) || (rosterMatch && rosterMatch.callsign) || msg.callsign || "UNIT";
           const peerTag = msg.from ? String(msg.from) : "";
           const fullUnitLabel = peerTag ? `${callsign} (${peerTag})` : callsign;
+          const dedupKey = `left:${peerTag}:${state.rideCode || ""}`;
+          const alreadyNotified = state.seenMsgIds.has(dedupKey);
+          if (peerTag) state.seenMsgIds.add(dedupKey);
           removePeerSession(msg.from);
           if (state.role === "HOST") {
-            broadcastRosterSync();
-            showBanner(`${fullUnitLabel} LEFT CHANNEL`, false);
+            if (!alreadyNotified) {
+              broadcastRosterSync();
+              showBanner(`${fullUnitLabel} LEFT CHANNEL`, false);
+            }
           } else if (msg.reason === "HOST_CLOSED" || msg.from === state.hostLogicalId) {
             disconnectRide(false);
             showBanner(`LEADER ${fullUnitLabel} ENDED GROUP`, true);
-          } else {
+          } else if (!alreadyNotified) {
             showBanner(`${fullUnitLabel} LEFT CHANNEL`, false);
           }
         }
@@ -3993,8 +3998,11 @@ details.setup-card:has(#skinsGrid){display:none}
         for (const [peerId, peer] of state.peers.entries()) {
           if (peer.role !== "HOST" && !peer.isManualOffline && !activeIds.has(peerId)) {
             const label = peer.callsign ? `${peer.callsign} (${peerId})` : peerId;
+            const dedupKey = `left:${peerId}:${state.rideCode || ""}`;
+            const alreadyNotified = state.seenMsgIds.has(dedupKey);
+            state.seenMsgIds.add(dedupKey);
             removePeerSession(peerId);
-            showBanner(`${label} LEFT CHANNEL`, false);
+            if (!alreadyNotified) showBanner(`${label} LEFT CHANNEL`, false);
           }
         }
         for (const item of roster) {
