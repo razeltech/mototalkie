@@ -120,8 +120,23 @@ public sealed class MainForm : Form
 
     private void OnFormClosed(object? sender, FormClosedEventArgs e)
     {
-        _bridge.Stop();
-        _discovery.Dispose();
-        _hub.Dispose();
+        ShutdownRuntime();
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+        {
+            ShutdownRuntime();
+            _webView.Dispose();
+        }
+        base.Dispose(disposing);
+    }
+
+    private void ShutdownRuntime()
+    {
+        try { _bridge.Stop(); } catch { }
+        try { _discovery.Dispose(); } catch { }
+        try { _hub.Dispose(); } catch { }
     }
 }

@@ -40,6 +40,7 @@ public sealed class HubServer : IDisposable
     {
         if (_listener != null) return;
         _listener = new TcpListener(IPAddress.Any, Port);
+        _listener.Server.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
         _listener.Start();
         _ = Task.Run(() => AcceptLoopAsync(_cts.Token));
     }
@@ -295,12 +296,17 @@ public sealed class HubServer : IDisposable
 
     public void Dispose()
     {
+        if (_cts.IsCancellationRequested) return;
         _cts.Cancel();
         try { _listener?.Stop(); } catch { }
+        try { _listener?.Server?.Dispose(); } catch { }
+        _listener = null;
         foreach (var c in _clients.Keys)
         {
+            try { c.Stream.Close(); } catch { }
             try { c.Tcp.Close(); } catch { }
         }
+        _clients.Clear();
         _cts.Dispose();
     }
 }

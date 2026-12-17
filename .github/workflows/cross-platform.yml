@@ -25,7 +25,7 @@ jobs:
         run: ./scripts/sync-pwa.ps1 -SourceBranch main
 
       - name: Publish Windows x64 executable
-        run: dotnet publish windows/MotoTalkie.csproj -c Release -r win-x64 --self-contained false -o artifacts/windows-x64
+        run: dotnet publish windows/MotoTalkie.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -p:DebugSymbols=false -p:AllowedReferenceRelatedFileExtensions=none -o artifacts/windows-x64
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
