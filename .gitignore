@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+Thumbs.db
+bin/
+obj/
+publish/
+windows/wwwroot/
+android/www/
+android/android/
+android/.gradle/
+*.apk
+*.aab
+*.exe
+*.user
