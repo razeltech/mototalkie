@@ -617,40 +617,48 @@
     /* AUTO-CLOSING FLOATING LIVE TOAST */
     .toast-float {
       position: absolute;
-      top: 50px;
+      top: calc(52px + env(safe-area-inset-top));
       left: 12px;
       right: 12px;
-      z-index: 45;
-      border-radius: var(--radius-card);
+      z-index: 90;
+      border-radius: 14px;
       padding: 9px 12px;
-      border: 1.5px solid;
-      font-size: 11px;
-      font-weight: 800;
+      border: 1px solid;
+      font-size: 12px;
+      font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+      pointer-events: auto;
     }
-    .banner-err { background: #450a0a; border-color: #ef4444; color: #fecaca; }
-    .banner-ok { background: #022c22; border-color: #10b981; color: #a7f3d0; }
-    html[data-mode="light"] .banner-err { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
-    html[data-mode="light"] .banner-ok { background: #d1fae5; border-color: #10b981; color: #064e3b; }
+    .banner-err { background: rgba(69, 10, 10, 0.94); border-color: #ef4444; color: #fecaca; }
+    .banner-ok { background: rgba(2, 44, 34, 0.94); border-color: #10b981; color: #a7f3d0; }
+    html[data-mode="light"] .banner-err { background: rgba(254, 226, 226, 0.96); border-color: #ef4444; color: #7f1d1d; }
+    html[data-mode="light"] .banner-ok { background: rgba(209, 250, 229, 0.96); border-color: #10b981; color: #064e3b; }
 
     .pwa-banner {
-      margin: 6px 12px 0;
-      border-radius: var(--radius-card);
-      padding: 7px 10px;
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: calc(60px + env(safe-area-inset-bottom));
+      z-index: 44;
+      margin: 0;
+      border-radius: 14px;
+      padding: 8px 10px;
       border: 1px solid var(--accent);
-      background: rgba(245, 158, 11, 0.12);
+      background: var(--bg-card);
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 10px;
-      font-weight: 800;
-      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
     }
 
     /* AUTHENTIC BACKLIT RADIO LCD (GREEN NIGHT / AMBER DAY) */
@@ -1568,8 +1576,9 @@ html[data-theme] .app-shell,html[data-theme] .card,html[data-theme] .bottom-nav{
 .mini-btn{min-height:32px;padding:0 10px;font-size:12px!important;font-weight:600!important;border-radius:9px!important;box-shadow:none!important}
 .tactile-btn,.field-input,.field-select,.btn-hangup{min-height:40px;font-size:14px!important;border-radius:11px!important;box-shadow:none!important}
 .field-input{padding:8px 11px}
-.quick-cards-grid{gap:6px}
-.quick-card-btn{min-height:36px;padding:6px 4px;font-size:12px!important;font-weight:600!important;border-radius:10px!important}
+.quick-cards-grid{display:flex;flex-wrap:wrap;gap:5px}
+.quick-card-btn{min-height:28px;padding:4px 9px;font-size:11px!important;font-weight:600!important;border-radius:999px!important;line-height:1.2}
+#bannerBox .mini-btn,#pwaInstallBanner .mini-btn{min-height:28px;padding:0 8px;font-size:11px!important;border-radius:8px!important}
 .mode-switch{padding:3px;border-radius:11px!important}
 .mode-tab{min-height:32px;padding:5px 8px;font-size:12px!important;font-weight:600!important;border-radius:8px!important}
 .bottom-nav{background:var(--bg-nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
@@ -1952,6 +1961,12 @@ details.setup-card:has(#skinsGrid){display:none}
             <button type="button" class="quick-card-btn mono" data-card="WAIT UP">Wait up</button>
             <button type="button" class="quick-card-btn mono" data-card="SLOW DOWN">Slow</button>
             <button type="button" class="quick-card-btn mono" data-card="ALL GOOD">All good</button>
+            <button type="button" class="quick-card-btn mono" data-card="STOP NOW">Stop</button>
+            <button type="button" class="quick-card-btn mono" data-card="TURN LEFT">Turn left</button>
+            <button type="button" class="quick-card-btn mono" data-card="TURN RIGHT">Turn right</button>
+            <button type="button" class="quick-card-btn mono" data-card="NEED BREAK">Break</button>
+            <button type="button" class="quick-card-btn mono" data-card="CHECKPOINT">Checkpoint</button>
+            <button type="button" class="quick-card-btn mono" data-card="ON MY WAY">On my way</button>
           </div>
 
           <div id="chatMessages" class="chat-feed mono">
