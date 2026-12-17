@@ -17,15 +17,20 @@ public sealed class RideBridge
     private static extern uint SetThreadExecutionState(uint esFlags);
 
     private readonly BeaconDiscovery _discovery;
+    private readonly LanNetwork _lan;
+    private readonly int _hubPort;
 
-    public RideBridge(BeaconDiscovery discovery)
+    public RideBridge(BeaconDiscovery discovery, LanNetwork lan, int hubPort = 8765)
     {
         _discovery = discovery;
+        _lan = lan;
+        _hubPort = hubPort;
     }
 
     public void Advertise(string? code)
     {
         _discovery.SetAdvertiseCode(code);
+        _lan.SetMdnsAdvertising(!string.IsNullOrWhiteSpace(code));
     }
 
     public async Task<string> Find()
@@ -33,6 +38,18 @@ public sealed class RideBridge
         var ip = await _discovery.FindHostIpAsync().ConfigureAwait(false);
         if (string.IsNullOrEmpty(ip)) return "{}";
         return JsonSerializer.Serialize(new { ip });
+    }
+
+    public string GetJoinUrl(string? code)
+    {
+        var clean = string.IsNullOrWhiteSpace(code) ? "" : code.Trim();
+        var suffix = string.IsNullOrEmpty(clean) ? "" : $"?join={Uri.EscapeDataString(clean)}";
+        return $"https://{LanNetwork.LocalDomain}:{_hubPort}/{suffix}";
+    }
+
+    public string GetLanIp()
+    {
+        return LanNetwork.GetPreferredLanIpv4()?.ToString() ?? "127.0.0.1";
     }
 
     public void Start()

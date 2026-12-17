@@ -24,6 +24,14 @@ public sealed class MainForm : Form
               const raw = await r.Find();
               return JSON.parse(raw || "{}");
             },
+            getJoinUrl: async (code) => {
+              const r = host();
+              return r ? await r.GetJoinUrl(String(code || "")) : "";
+            },
+            getLanIp: async () => {
+              const r = host();
+              return r ? await r.GetLanIp() : "";
+            },
             start: async () => {
               const r = host();
               if (r) await r.Start();
@@ -35,17 +43,24 @@ public sealed class MainForm : Form
           };
           window.__hubUrl = "ws://127.0.0.1:8765";
           window.__advertise = (code) => window.__ride.advertise({ code });
+          const rInit = host();
+          if (rInit && rInit.GetJoinUrl) {
+            Promise.resolve(rInit.GetJoinUrl("")).then(u => {
+              if (u) window.__joinBaseUrl = u.replace(/\/$/, "");
+            }).catch(() => {});
+          }
         })();
         """;
 
     private readonly HubServer _hub = new(8765);
     private readonly BeaconDiscovery _discovery = new();
+    private readonly LanNetwork _lan = new();
     private readonly RideBridge _bridge;
     private readonly WebView2 _webView = new() { Dock = DockStyle.Fill };
 
     public MainForm()
     {
-        _bridge = new RideBridge(_discovery);
+        _bridge = new RideBridge(_discovery, _lan, 8765);
 
         Text = "MotoTalkie — Tactical Radio Intercom";
         Width = 460;
@@ -64,6 +79,7 @@ public sealed class MainForm : Form
         {
             _hub.Start();
             _discovery.StartAdvertisingLoop();
+            _lan.StartMdnsResponder();
 
             var wwwroot = Path.Combine(AppContext.BaseDirectory, "wwwroot");
             if (!Directory.Exists(wwwroot) || !File.Exists(Path.Combine(wwwroot, "index.html")))
@@ -136,6 +152,7 @@ public sealed class MainForm : Form
     private void ShutdownRuntime()
     {
         try { _bridge.Stop(); } catch { }
+        try { _lan.Dispose(); } catch { }
         try { _discovery.Dispose(); } catch { }
         try { _hub.Dispose(); } catch { }
     }

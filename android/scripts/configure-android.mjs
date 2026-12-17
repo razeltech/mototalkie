@@ -1,14 +1,38 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 
 const root = path.resolve(import.meta.dirname, "..");
 const javaSrc = path.join(root, "app", "src", "main", "java", "com", "razeltech", "mototalkie");
 const javaDst = path.join(root, "android", "app", "src", "main", "java", "com", "razeltech", "mototalkie");
+const rawDst = path.join(root, "android", "app", "src", "main", "res", "raw");
 const manifestPath = path.join(root, "android", "app", "src", "main", "AndroidManifest.xml");
 
 if (!fs.existsSync(path.join(root, "android"))) {
   console.error("Run 'npx cap add android' first.");
   process.exit(1);
+}
+
+fs.mkdirSync(rawDst, { recursive: true });
+const p12Path = path.join(rawDst, "mototalkie_lan.p12");
+if (!fs.existsSync(p12Path)) {
+  try {
+    execFileSync("keytool", [
+      "-genkeypair",
+      "-alias", "mototalkie",
+      "-keyalg", "RSA",
+      "-keysize", "2048",
+      "-validity", "3650",
+      "-storetype", "PKCS12",
+      "-keystore", p12Path,
+      "-storepass", "mototalkie",
+      "-keypass", "mototalkie",
+      "-dname", "CN=mototalkie.local,O=RazelTech",
+      "-ext", "SAN=dns:mototalkie.local,dns:localhost,ip:127.0.0.1,ip:192.168.43.1,ip:192.168.137.1,ip:192.168.1.1,ip:192.168.0.1,ip:10.0.0.1",
+    ], { stdio: "inherit" });
+  } catch (e) {
+    console.warn("keytool not available; HTTPS static server on Android will be disabled:", e.message);
+  }
 }
 
 fs.mkdirSync(javaDst, { recursive: true });
