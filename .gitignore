@@ -4,6 +4,7 @@ Thumbs.db
 bin/
 obj/
 publish/
+WebView2Data/
 windows/wwwroot/
 android/www/
 android/android/

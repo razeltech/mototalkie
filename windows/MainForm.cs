@@ -77,12 +77,11 @@ public sealed class MainForm : Form
                 return;
             }
 
-            var userDataDir = Path.Combine(
-                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                "MotoTalkie",
-                "WebView2"
+            var userDataDir = Path.Combine(AppContext.BaseDirectory, "WebView2Data");
+            var envOptions = new CoreWebView2EnvironmentOptions(
+                "--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests"
             );
-            var env = await CoreWebView2Environment.CreateAsync(null, userDataDir).ConfigureAwait(true);
+            var env = await CoreWebView2Environment.CreateAsync(null, userDataDir, envOptions).ConfigureAwait(true);
             await _webView.EnsureCoreWebView2Async(env).ConfigureAwait(true);
 
             var core = _webView.CoreWebView2;
