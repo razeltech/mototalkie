@@ -1619,6 +1619,13 @@ details.setup-card:has(#skinsGrid){display:none}
 #ddMenu button[aria-selected="true"]::after{content:"Active";font-size:11px;font-weight:600;color:var(--accent-2-text)}
 .roster-item.talking{outline:2px solid var(--accent-2)}
 .roster-item.talking::after{content:"Talking";font-size:11px;font-weight:700;color:var(--accent-2-text)}
+.onboard-overlay{position:absolute;inset:0;z-index:95;background:var(--bg-app);padding:calc(20px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:14px}
+.onboard-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.onboard-icon{width:64px;height:64px;border-radius:16px;border:1px solid var(--border-card);box-shadow:0 8px 20px rgba(0,0,0,0.08);background:var(--bg-card)}
+.onboard-title{font-size:22px;font-weight:800;color:var(--text-main);letter-spacing:-0.02em}
+.onboard-sub{font-size:13px;line-height:1.45;color:var(--text-muted);max-width:290px}
+.onboard-btn{width:100%;min-height:46px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font-size:15px;font-weight:700;cursor:pointer}
+.onboard-err{font-size:11px;font-weight:600;color:#dc2626;min-height:14px}
 .ptt-stage{min-height:140px;gap:8px}
 .quick-voice-bar{margin:6px 12px 0;padding:4px 8px;border-radius:11px!important}
 .voice-bar-label{font-size:12px!important;font-weight:600!important;letter-spacing:0!important}
@@ -1629,6 +1636,22 @@ details.setup-card:has(#skinsGrid){display:none}
 
   <main id="chassisRoot" class="app-shell">
     <h1 class="visually-hidden">MotoTalkie Tactical Radio Intercom</h1>
+
+    <!-- FIRST-TIME INTRO & UNIT SETUP OVERLAY -->
+    <section id="onboardingOverlay" class="onboard-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="onboardTitle">
+      <div class="onboard-hero">
+        <img src="icon.svg" alt="MotoTalkie" class="onboard-icon" width="64" height="64" />
+        <h2 id="onboardTitle" class="onboard-title">MotoTalkie</h2>
+        <p class="onboard-sub">Group voice intercom for riders over internet, local Wi-Fi, or offline hotspot.</p>
+      </div>
+      <div class="card" style="gap:10px;padding:14px;">
+        <label for="onboardNameInput" style="font-size:13px;font-weight:700;color:var(--text-muted);">Unit / Rider Name</label>
+        <input id="onboardNameInput" type="text" maxlength="12" placeholder="e.g. ARJUN" autocomplete="nickname" class="mono field-input" style="color:var(--accent-text);text-transform:uppercase;" />
+        <div id="onboardError" class="onboard-err hidden">Enter a unit name to continue</div>
+        <button type="button" id="btnGetStarted" class="onboard-btn">Get Started</button>
+      </div>
+      <p style="font-size:11px;color:var(--text-dim);text-align:center;">Offline-first audio. You can change your name anytime in Settings.</p>
+    </section>
 
     <!-- FLASHING WARNING ICON OVERLAY -->
     <div id="warnOverlay" role="alert" class="warn-overlay hidden" title="Tap to dismiss warning">
@@ -1679,7 +1702,7 @@ details.setup-card:has(#skinsGrid){display:none}
 
     <!-- AUTO-CLOSING FLOATING LIVE TOAST -->
     <div id="bannerBox" role="status" aria-live="polite" class="toast-float hidden">
-      <span id="bannerMessage" class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+      <span id="bannerMessage" class="mono" style="overflow-wrap:anywhere;line-height:1.3;"></span>
       <button type="button" id="btnCloseBanner" class="mini-btn" aria-label="Dismiss toast">
         <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -2208,6 +2231,12 @@ details.setup-card:has(#skinsGrid){display:none}
       window.__hubUrl = "ws://127.0.0.1:8765";
       window.__joinBaseUrl = "https://mototalkie.local:8765";
       window.__advertise = (code) => window.__ride.advertise({ code });
+      if (typeof window.__ride.getLanIp === "function") {
+        Promise.resolve(window.__ride.getLanIp()).then((res) => {
+          const ip = typeof res === "string" ? res : (res && res.ip);
+          if (ip && ip !== "127.0.0.1") window.__joinBaseUrl = "https://" + ip + ":8765";
+        }).catch(() => {});
+      }
     }
   </script>
   <script>
@@ -3072,6 +3101,8 @@ details.setup-card:has(#skinsGrid){display:none}
               el.lcdMainCode.textContent = newCode;
               el.activeHostCodeText.textContent = newCode;
               renderQrInto(el.hostQrBox, buildJoinUrl(newCode), 144);
+              const lbl = document.getElementById("hostQrUrlText");
+              if (lbl) lbl.textContent = buildJoinUrl(newCode);
               initHostPeerBroker(newCode, attempt + 1);
             }
           });
@@ -3919,14 +3950,19 @@ details.setup-card:has(#skinsGrid){display:none}
 
         if (msg.type === "HANGUP") {
           const departed = state.peers.get(msg.from);
-          const name = departed ? departed.callsign : "UNIT";
+          const rosterMatch = Array.isArray(state.rosterSnapshot) ? state.rosterSnapshot.find(r => r.peerId === msg.from) : null;
+          const callsign = (departed && departed.callsign) || (rosterMatch && rosterMatch.callsign) || msg.callsign || "UNIT";
+          const peerTag = msg.from ? String(msg.from) : "";
+          const fullUnitLabel = peerTag ? `${callsign} (${peerTag})` : callsign;
           removePeerSession(msg.from);
           if (state.role === "HOST") {
             broadcastRosterSync();
-            showBanner(`${name} LEFT CHANNEL`, false);
+            showBanner(`${fullUnitLabel} LEFT CHANNEL`, false);
           } else if (msg.reason === "HOST_CLOSED" || msg.from === state.hostLogicalId) {
             disconnectRide(false);
-            showBanner("The leader ended the group", true);
+            showBanner(`LEADER ${fullUnitLabel} ENDED GROUP`, true);
+          } else {
+            showBanner(`${fullUnitLabel} LEFT CHANNEL`, false);
           }
         }
       }
@@ -3934,7 +3970,11 @@ details.setup-card:has(#skinsGrid){display:none}
       async function reconcileClientMeshFromRoster(roster) {
         const activeIds = new Set(roster.map(r => r.peerId));
         for (const [peerId, peer] of state.peers.entries()) {
-          if (peer.role !== "HOST" && !peer.isManualOffline && !activeIds.has(peerId)) removePeerSession(peerId);
+          if (peer.role !== "HOST" && !peer.isManualOffline && !activeIds.has(peerId)) {
+            const label = peer.callsign ? `${peer.callsign} (${peerId})` : peerId;
+            removePeerSession(peerId);
+            showBanner(`${label} LEFT CHANNEL`, false);
+          }
         }
         for (const item of roster) {
           if (item.peerId === state.peerId || item.role === "HOST") continue;
@@ -5199,18 +5239,22 @@ details.setup-card:has(#skinsGrid){display:none}
           if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close";
           renderChannelDeck();
 
-          const joinUrl = buildJoinUrl(state.rideCode);
-          renderQrInto(el.hostQrBox, joinUrl, 144);
-          const qrUrlLabel = document.getElementById("hostQrUrlText");
-          if (qrUrlLabel) {
-            qrUrlLabel.textContent = joinUrl;
-            if (window.__ride && typeof window.__ride.getLanIp === "function") {
-              Promise.resolve(window.__ride.getLanIp()).then(ip => {
-                if (ip && ip !== "127.0.0.1") {
-                  qrUrlLabel.textContent = `${joinUrl} (or https://${ip}:8765/?join=${state.rideCode})`;
+          const applyQrDisplay = (url) => {
+            renderQrInto(el.hostQrBox, url, 144);
+            const qrUrlLabel = document.getElementById("hostQrUrlText");
+            if (qrUrlLabel) qrUrlLabel.textContent = url;
+          };
+          applyQrDisplay(buildJoinUrl(state.rideCode));
+          if (window.__ride && typeof window.__ride.getLanIp === "function") {
+            Promise.resolve(window.__ride.getLanIp()).then((res) => {
+              const ip = typeof res === "string" ? res : (res && typeof res.ip === "string" ? res.ip : "");
+              if (ip && ip !== "127.0.0.1") {
+                window.__joinBaseUrl = `https://${ip}:8765`;
+                if (state.role === "HOST" && state.rideCode) {
+                  applyQrDisplay(buildJoinUrl(state.rideCode));
                 }
-              }).catch(() => {});
-            }
+              }
+            }).catch(() => {});
           }
           el.activeHostShareBar.classList.remove("hidden");
           el.btnJumpToQr.classList.remove("hidden");
@@ -5336,16 +5380,54 @@ new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=
     }
   });
 
-  /* saved name */
+  /* saved name & first-time onboarding */
   const setName = v => { name.value = v; name.dispatchEvent(new Event("input")); $("nameSet").value = name.value; };
-  let saved; try { saved = localStorage.getItem("mototalkie_name"); } catch (_) {}
+  let saved, onboarded;
+  try {
+    saved = localStorage.getItem("mototalkie_name");
+    onboarded = localStorage.getItem("mototalkie_onboarded");
+  } catch (_) {}
   setName(saved || name.value);
+
+  const onboardOverlay = $("onboardingOverlay");
+  const onboardInput = $("onboardNameInput");
+  const onboardError = $("onboardError");
+  const btnGetStarted = $("btnGetStarted");
+  if (onboardOverlay && !onboarded && !saved) {
+    if (onboardInput) onboardInput.value = "";
+    onboardOverlay.classList.remove("hidden");
+  }
+  function completeOnboarding() {
+    const raw = (onboardInput ? onboardInput.value : "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 12);
+    if (!raw) {
+      if (onboardError) onboardError.classList.remove("hidden");
+      if (onboardInput) onboardInput.focus();
+      return;
+    }
+    if (onboardError) onboardError.classList.add("hidden");
+    setName(raw);
+    try {
+      localStorage.setItem("mototalkie_name", raw);
+      localStorage.setItem("mototalkie_onboarded", "1");
+    } catch (_) {}
+    if (onboardOverlay) onboardOverlay.classList.add("hidden");
+    lockPortrait();
+  }
+  if (btnGetStarted) btnGetStarted.addEventListener("click", completeOnboarding);
+  if (onboardInput) {
+    onboardInput.addEventListener("input", () => { if (onboardError) onboardError.classList.add("hidden"); });
+    onboardInput.addEventListener("keydown", (e) => { if (e.key === "Enter") completeOnboarding(); });
+  }
+
   const nameSaveLabel = $("nameSaveLabel");
   $("nameSave").onclick = () => {
     const v = $("nameSet").value.trim();
     if (!v) return;
     setName(v);
-    try { localStorage.setItem("mototalkie_name", v); } catch (_) {}
+    try {
+      localStorage.setItem("mototalkie_name", v);
+      localStorage.setItem("mototalkie_onboarded", "1");
+    } catch (_) {}
     if (nameSaveLabel) nameSaveLabel.textContent = "Saved";
   };
   $("nameSet").oninput = () => { if (nameSaveLabel) nameSaveLabel.textContent = "Save"; };
