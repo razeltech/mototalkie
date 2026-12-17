@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://razeltech.github.io/mototalkie/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://razeltech.github.io/mototalkie/icon-512.png</image:loc>
+      <image:title>MotoTalkie — Offline-First P2P Motorcycle &amp; Group Radio Intercom PWA</image:title>
+      <image:caption>Peer-to-peer WebRTC motorcycle intercom with local Wi-Fi, hotspot relay, camera QR pairing, and real-time voice DSP filters by Razel Tech</image:caption>
+    </image:image>
+  </url>
+</urlset>

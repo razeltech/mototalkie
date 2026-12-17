@@ -1,28 +1,104 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="tactical" data-mode="dark">
+<html lang="en" data-theme="tactical" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#14171c" id="metaThemeColor" />
+  <meta name="theme-color" content="#f3f5f8" id="metaThemeColor" />
+  <meta name="msapplication-TileColor" content="#f3f5f8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="application-name" content="MotoTalkie" />
   <meta name="apple-mobile-web-app-title" content="MotoTalkie" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>MotoTalkie — Tactical Radio Intercom</title>
-  <meta name="description" content="MotoTalkie is an offline-first peer-to-peer WebRTC motorcycle and group walkie-talkie intercom PWA with local Wi-Fi, hotspot, QR pairing, and real-time voice DSP filters." />
-  <meta name="keywords" content="MotoTalkie, MotoTalkie, motorcycle intercom, offline walkie talkie, WebRTC intercom, helmet radio PWA, P2P voice chat, group ride radio" />
-  <meta name="robots" content="index, follow" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+  <!-- Primary Indexing & Title -->
+  <title>MotoTalkie | Offline-First P2P WebRTC Motorcycle &amp; Group Radio Intercom — Razel Tech</title>
+  <meta name="description" content="MotoTalkie by Razel Tech (founded by Raja Vamsi Dhar Vallabhapurapu) is an offline-first peer-to-peer WebRTC motorcycle and group walkie-talkie intercom PWA with local Wi-Fi, hotspot relay, camera QR pairing, and real-time voice DSP filters." />
+  <meta name="keywords" content="MotoTalkie, motorcycle intercom, offline walkie talkie, WebRTC intercom, helmet radio PWA, P2P voice chat, group ride radio, Razel Tech" />
+  <link rel="canonical" href="https://razeltech.github.io/mototalkie/" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="Raja Vamsi Dhar Vallabhapurapu" />
+
+  <!-- Open Graph Protocol -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="MotoTalkie — Tactical Radio Intercom" />
-  <meta property="og:description" content="Offline-first P2P WebRTC motorcycle and group radio intercom with local Wi-Fi, QR pairing, and voice DSP filters." />
-  <meta property="og:image" content="./icon-512.png" />
+  <meta property="og:site_name" content="MotoTalkie — Razel Tech" />
+  <meta property="og:title" content="MotoTalkie | Offline-First P2P Motorcycle &amp; Group Radio Intercom" />
+  <meta property="og:description" content="Offline-first P2P WebRTC motorcycle and group radio intercom PWA with local Wi-Fi/hotspot relay, camera QR pairing, and real-time voice DSP filters." />
+  <meta property="og:url" content="https://razeltech.github.io/mototalkie/" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:image" content="https://razeltech.github.io/mototalkie/icon-512.png" />
+  <meta property="og:image:secure_url" content="https://razeltech.github.io/mototalkie/icon-512.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="MotoTalkie — Tactical Radio Intercom PWA" />
+
+  <!-- Twitter / X Card Protocols -->
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="MotoTalkie — Tactical Radio Intercom" />
-  <meta name="twitter:description" content="Offline-first P2P WebRTC motorcycle and group radio intercom." />
-  <meta name="twitter:image" content="./icon-512.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <meta name="twitter:site" content="@razeltech" />
+  <meta name="twitter:creator" content="@razeltech" />
+  <meta name="twitter:title" content="MotoTalkie | Offline-First P2P Motorcycle &amp; Group Radio Intercom" />
+  <meta name="twitter:description" content="Offline-first P2P WebRTC motorcycle and group radio intercom PWA with local Wi-Fi/hotspot relay, QR pairing, and voice DSP filters." />
+  <meta name="twitter:image" content="https://razeltech.github.io/mototalkie/icon-512.png" />
+  <meta name="twitter:image:alt" content="MotoTalkie — Tactical Radio Intercom PWA" />
+
+  <!-- Multi-Resolution Favicons & PWA Icons -->
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="manifest" href="./manifest.webmanifest" />
+
+  <!-- Schema.org Knowledge Graph (Entity mapping for Google Search & AI Engines) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://razeltech.github.io/mototalkie/#app",
+        "name": "MotoTalkie — Tactical Radio Intercom",
+        "alternateName": "MotoTalkie",
+        "url": "https://razeltech.github.io/mototalkie/",
+        "applicationCategory": "CommunicationApplication",
+        "operatingSystem": "Any (iOS, Android, Windows, macOS Progressive Web App)",
+        "browserRequirements": "Requires WebRTC and Web Audio API support",
+        "description": "Offline-first peer-to-peer WebRTC motorcycle and group radio intercom PWA supporting local Wi-Fi/hotspot signaling, camera QR pairing, and real-time voice DSP filters.",
+        "image": "https://razeltech.github.io/mototalkie/icon-512.png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "creator": {
+          "@id": "https://razeltech.github.io/#org"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://razeltech.github.io/#org",
+        "name": "Razel Tech",
+        "url": "https://razeltech.github.io/",
+        "founder": {
+          "@id": "https://razeltech.github.io/#founder"
+        },
+        "sameAs": [
+          "https://github.com/razeltech",
+          "https://github.com/razeltech/mototalkie"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://razeltech.github.io/#founder",
+        "name": "Raja Vamsi Dhar Vallabhapurapu",
+        "jobTitle": "Founder & CEO, Razel Tech",
+        "worksFor": {
+          "@id": "https://razeltech.github.io/#org"
+        }
+      }
+    ]
+  }
+  </script>
 
   <!-- Local offline-cached libraries (zero internet dependency) -->
   <script src="./vendor/qrcode.min.js"></script>
@@ -394,7 +470,9 @@
 
     html, body {
       margin: 0;
+      width: 100%;
       height: 100%;
+      height: 100dvh;
       background: var(--bg-page);
       color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -403,12 +481,20 @@
       -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
       overflow: hidden;
+      overscroll-behavior: none;
     }
 
     body {
       display: flex;
-      align-items: center;
+      align-items: stretch;
       justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        align-items: center;
+        padding: 12px;
+      }
     }
 
     .mono {
@@ -433,8 +519,9 @@
     .app-shell {
       width: 100%;
       max-width: 480px;
-      height: 100dvh;
+      height: 100%;
       max-height: 100dvh;
+      min-height: 0;
       background-color: var(--bg-app);
       background-image: var(--app-pattern);
       display: flex;
@@ -446,21 +533,42 @@
     @media (min-width: 640px) {
       .app-shell {
         max-width: 500px;
-        height: min(860px, 94dvh);
+        height: min(860px, calc(100dvh - 24px));
         border: 2px solid var(--border-app);
         border-radius: var(--radius-card);
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
       }
     }
 
-    /* MINIMAL TOP BAR (No extra cluttered icon row) */
+    /* PORTRAIT LOCK OVERLAY FOR MOBILE LANDSCAPE */
+    .rotate-guard {
+      display: none;
+    }
+    @media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+      .rotate-guard {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: var(--bg-app);
+        color: var(--text-main);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 24px;
+        text-align: center;
+      }
+    }
+
+    /* MINIMAL TOP BAR (Safe-area aware for notched devices) */
     .top-bar {
-      height: 44px;
+      min-height: calc(48px + env(safe-area-inset-top));
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
+      padding: env(safe-area-inset-top) calc(12px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left));
       border-bottom: 1px solid var(--border-card);
       gap: 8px;
     }
@@ -723,17 +831,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
+      height: 16px;
       font-size: 9px;
       font-weight: 800;
       color: var(--lcd-sub);
+      min-width: 0;
+    }
+
+    .meter-title-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lcd-talk-badge {
+      display: inline-block;
+      padding: 0 5px;
+      height: 14px;
+      line-height: 14px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.16);
+      color: var(--lcd-text);
+      font-size: 8px;
+      font-weight: 800;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex-shrink: 1;
     }
 
     .meter-dev {
       color: var(--lcd-text);
-      max-width: 82px;
+      max-width: 64px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .meter-track {
@@ -1297,7 +1434,7 @@
       border-top: 1px solid var(--border-card);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+      padding: 4px calc(4px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(4px + env(safe-area-inset-left));
       gap: 2px;
     }
 
@@ -1431,7 +1568,7 @@ html[data-theme] .circle-bezel-sm{width:100%;height:auto;padding:0;border:0;back
 html[data-theme] .circle-btn-sm{width:100%;height:88px;border-radius:18px;flex-direction:row;gap:14px;font-size:18px;border:1px solid var(--border-card);box-shadow:none;background:var(--bg-card);color:var(--text-main)}
 html[data-theme] .circle-btn-sm.circle-host{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .circle-btn-sm span{font-size:18px!important}
-html[data-theme] .ptt-outer-ring{width:min(72vw,260px);height:min(72vw,260px);border-radius:50%;border:10px solid var(--border-card);background:none;box-shadow:none;animation:none}
+html[data-theme] .ptt-outer-ring{width:min(58vw,230px);height:min(58vw,230px);border-radius:50%;border:10px solid var(--border-card);background:none;box-shadow:none;animation:none}
 html[data-theme] .ptt-outer-ring.on-air{border-color:var(--accent-2)}
 html[data-theme] .tx-circle{width:100%;height:100%;border-radius:50%;border:0;box-shadow:none;background:var(--bg-sec);color:var(--text-main)}
 html[data-theme] .tx-circle.tx-red-live{background:var(--accent-2);color:var(--accent-2-ink)}
@@ -1442,18 +1579,23 @@ html[data-theme] .tx-circle.tx-muted-host{background:#b42318;color:#fff}
 details.setup-card:has(#skinsGrid){display:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-#micChip{margin-left:auto;margin-right:8px;min-height:36px;padding:0 14px;border-radius:99px;border:0;font-weight:800;color:#fff;background:#b42318}
+.mini-btn,.tactile-btn,.chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.icon-svg{width:15px;height:15px;flex-shrink:0}
+.icon-svg-sm{width:13px;height:13px;flex-shrink:0}
+#micChip{margin-left:auto;margin-right:4px;min-height:34px;padding:0 11px;border-radius:99px;border:0;font-weight:800;font-size:12px;color:#fff;background:#b42318;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+#micChip[hidden]{display:none!important}
 #micChip.on{background:#087a46}
-.dd{width:100%;min-height:48px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 14px;border-radius:14px;border:1px solid var(--border-input);background:var(--bg-input);color:var(--text-main);font-weight:700;font-size:15px}
-.dd::after{content:"▾"}
-#sheet{position:fixed;inset:0;z-index:99;background:#0009;display:flex;align-items:flex-end;justify-content:center}
-#sheet div{width:min(480px,100%);max-height:60%;overflow:auto;background:var(--bg-card);border-radius:22px 22px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
-#sheet button{width:100%;min-height:54px;text-align:left;padding:0 16px;border:0;border-radius:12px;background:none;color:var(--text-main);font-size:16px}
-#sheet button[aria-selected="true"]{background:var(--bg-sec);font-weight:800}
-#sheet button[aria-selected="true"]::after{content:"✓";float:right}
+.dd{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px;border-radius:14px;border:1px solid var(--border-input);background:var(--bg-input);color:var(--text-main);font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.dd::after{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain}
+#ddOverlay{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,0.22)}
+#ddMenu{position:fixed;z-index:100;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border-card);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.24)}
+#ddMenu button{width:100%;min-height:44px;text-align:left;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--text-main);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+#ddMenu button:hover{background:var(--bg-sec)}
+#ddMenu button[aria-selected="true"]{background:var(--bg-sec);font-weight:800;color:var(--accent-text)}
+#ddMenu button[aria-selected="true"]::after{content:"Active";font-size:11px;font-weight:700;color:var(--accent-2-text)}
 .roster-item.talking{outline:3px solid var(--accent-2)}
-.roster-item.talking::after{content:"🔊 Talking now";font-weight:800;color:var(--accent-2-text)}
-#talkLine{text-align:center;font-weight:800;margin-top:8px;color:var(--lcd-text)}
+.roster-item.talking::after{content:"Talking now";font-size:11px;font-weight:800;color:var(--accent-2-text)}
+.ptt-stage{min-height:160px}
 </style>
 </head>
 <body>
@@ -1470,16 +1612,26 @@ details.setup-card:has(#skinsGrid){display:none}
       <div class="mono" style="font-size:11px;font-weight:700;color:#fef08a;">TAP TO DISMISS</div>
     </div>
 
+    <!-- PORTRAIT ORIENTATION GUARD (MOBILE BROWSERS) -->
+    <div id="rotateGuard" class="rotate-guard" role="status" aria-live="polite">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="7" y="2.5" width="10" height="19" rx="2" />
+        <path stroke-linecap="round" d="M11 18.5h2" />
+      </svg>
+      <div class="mono" style="font-size:15px;font-weight:800;">Portrait Mode Only</div>
+      <div class="mono" style="font-size:12px;color:var(--text-muted);max-width:260px;">Rotate your phone upright to use MotoTalkie intercom controls.</div>
+    </div>
+
     <!-- CLEAN TOP HEADER -->
     <header class="top-bar">
       <div class="unit-badge">
         <span id="hwLed" class="hw-led" aria-hidden="true"></span>
         <span id="unitIdLabel" class="mono unit-id-text">Rider</span>
       </div>
-      <div class="row-wrap">
+      <div class="row-wrap" style="flex-wrap:nowrap;">
         <button type="button" id="btnToggleTheme" class="mono chip-btn" aria-label="Toggle Day or Night Mode">
-          <span id="themeIcon">☀</span>
-          <span id="themeLabel">Day</span>
+          <span id="themeIcon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
+          <span id="themeLabel">Night</span>
         </button>
       </div>
     </header>
@@ -1487,16 +1639,23 @@ details.setup-card:has(#skinsGrid){display:none}
     <!-- PWA INSTALL BANNER -->
     <div id="pwaInstallBanner" class="pwa-banner hidden" role="region" aria-label="Install App">
       <span id="pwaBannerText" class="mono">Install the app to use it without internet</span>
-      <div class="row-wrap">
-        <button type="button" id="btnPwaInstall" class="mini-btn mini-btn-amber">Install</button>
-        <button type="button" id="btnPwaDismiss" class="mini-btn" aria-label="Dismiss install banner">X</button>
+      <div class="row-wrap" style="flex-wrap:nowrap;">
+        <button type="button" id="btnPwaInstall" class="mini-btn mini-btn-amber">
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+          <span>Install</span>
+        </button>
+        <button type="button" id="btnPwaDismiss" class="mini-btn" aria-label="Dismiss install banner">
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
       </div>
     </div>
 
     <!-- AUTO-CLOSING FLOATING LIVE TOAST -->
     <div id="bannerBox" role="status" aria-live="polite" class="toast-float hidden">
       <span id="bannerMessage" class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-      <button type="button" id="btnCloseBanner" class="mini-btn" aria-label="Dismiss toast">X</button>
+      <button type="button" id="btnCloseBanner" class="mini-btn" aria-label="Dismiss toast">
+        <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
     </div>
 
     <!-- AUTHENTIC BACKLIT RADIO LCD (GREEN NIGHT / AMBER DAY) -->
@@ -1530,7 +1689,10 @@ details.setup-card:has(#skinsGrid){display:none}
         </div>
         <div class="meter-col">
           <div class="mono meter-head">
-            <span>Friends</span>
+            <span class="meter-title-group">
+              <span>Friends</span>
+              <span id="lcdTalkBadge" class="lcd-talk-badge hidden"></span>
+            </span>
             <span id="activeSpeakerLabel" class="meter-dev">BT</span>
           </div>
           <div class="meter-track"><div id="remoteMeter" class="meter-fill-rx"></div></div>
@@ -1597,18 +1759,31 @@ details.setup-card:has(#skinsGrid){display:none}
           <div class="card">
             <div class="row-between">
               <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);">Groups nearby</span>
-              <button type="button" id="btnScanRides" class="mini-btn mono" style="color:var(--accent-2-text);">Search</button>
+              <button type="button" id="btnScanRides" class="mini-btn mono" style="color:var(--accent-2-text);">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                <span>Search</span>
+              </button>
             </div>
             <div id="discoveredList" style="display:flex;flex-direction:column;gap:8px;min-height:44px;justify-content:center;">
               <div class="mono" style="font-size:11px;color:var(--text-dim);text-align:center;">Searching…</div>
             </div>
           </div>
 
-          <div class="card" style="flex-direction:row;align-items:center;gap:6px;">
-            <label for="joinCodeInput" class="visually-hidden">4-Digit Channel Code</label>
-            <input id="joinCodeInput" type="text" inputmode="numeric" maxlength="4" placeholder="4-digit code" class="mono field-input code-input" style="flex:1;min-width:0;" />
-            <button type="button" id="btnJoinScanQr" class="mini-btn mini-btn-amber mono" style="min-height:44px;padding:0 12px;">Scan code</button>
-            <button type="button" id="btnJoinByCode" class="tactile-btn btn-emerald mono" style="padding:10px 18px;font-size:12px;">Join</button>
+          <div class="card">
+            <div class="row-between">
+              <label for="joinCodeInput" class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);">Enter 4-digit group code</label>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input id="joinCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1234" class="mono field-input code-input" style="flex:1;min-width:0;" />
+              <button type="button" id="btnJoinByCode" class="tactile-btn btn-emerald mono" style="padding:10px 18px;font-size:13px;flex-shrink:0;">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+                <span>Join</span>
+              </button>
+            </div>
+            <button type="button" id="btnJoinScanQr" class="mini-btn mono" style="width:100%;min-height:42px;color:var(--accent-text);">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/></svg>
+              <span>Or scan group QR code</span>
+            </button>
           </div>
 
           <details id="offlineJoinDetails" class="card">
@@ -1643,7 +1818,10 @@ details.setup-card:has(#skinsGrid){display:none}
             </div>
           </details>
 
-          <button type="button" id="btnCancelJoin" class="tactile-btn btn-sec mono" style="width:100%;font-size:12px;">Back</button>
+          <button type="button" id="btnCancelJoin" class="tactile-btn btn-sec mono" style="width:100%;font-size:12px;">
+            <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            <span>Back</span>
+          </button>
         </div>
 
         <!-- ACTIVE INTERCOM (CHUNKY RED 3D CIRCLE PTT / TX BUTTON) -->
@@ -1668,8 +1846,14 @@ details.setup-card:has(#skinsGrid){display:none}
           </div>
 
           <div class="intercom-foot">
-            <button type="button" id="btnJumpToQr" class="tactile-btn btn-amber mono hidden" style="padding:0 14px;font-size:11px;height:42px;min-height:42px;">Invite</button>
-            <button type="button" id="btnDisconnect" class="btn-hangup mono">Leave group</button>
+            <button type="button" id="btnJumpToQr" class="tactile-btn btn-amber mono hidden" style="padding:0 14px;font-size:11px;height:42px;min-height:42px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+              <span>Invite</span>
+            </button>
+            <button type="button" id="btnDisconnect" class="btn-hangup mono" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
+              <span id="btnDisconnectLabel">Leave group</span>
+            </button>
           </div>
         </div>
       </section>
@@ -1680,8 +1864,14 @@ details.setup-card:has(#skinsGrid){display:none}
           <div class="row-between">
             <span class="mono" style="font-size:11px;font-weight:800;color:var(--text-muted);">CH <strong id="activeHostCodeText" style="color:var(--accent-text);">----</strong></span>
             <div class="row-wrap">
-              <button type="button" id="btnCopyJoinLink" class="mini-btn mono" style="color:var(--accent-2-text);">Copy link</button>
-              <button type="button" id="btnToggleActiveQr" aria-expanded="false" aria-controls="activeQrDrawer" class="mini-btn mono" style="color:var(--accent-text);">Show code</button>
+              <button type="button" id="btnCopyJoinLink" class="mini-btn mono" style="color:var(--accent-2-text);">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
+                <span>Copy link</span>
+              </button>
+              <button type="button" id="btnToggleActiveQr" aria-expanded="false" aria-controls="activeQrDrawer" class="mini-btn mono" style="color:var(--accent-text);">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/></svg>
+                <span>Show code</span>
+              </button>
             </div>
           </div>
           <div id="activeQrDrawer" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--border-card);">
@@ -1753,7 +1943,10 @@ details.setup-card:has(#skinsGrid){display:none}
           <div style="display:flex;gap:6px;flex-shrink:0;">
             <label for="chatInput" class="visually-hidden">Type chat message</label>
             <input id="chatInput" type="text" maxlength="160" placeholder="Type a message" class="mono field-input" style="padding:9px 10px;" />
-            <button type="button" id="btnSendChat" class="tactile-btn btn-emerald mono" style="padding:0 16px;font-size:11px;min-height:38px;">Send</button>
+            <button type="button" id="btnSendChat" class="tactile-btn btn-emerald mono" style="padding:0 14px;font-size:12px;min-height:48px;">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+              <span>Send</span>
+            </button>
           </div>
         </div>
       </section>
@@ -1763,7 +1956,10 @@ details.setup-card:has(#skinsGrid){display:none}
         <div class="card" style="flex:1;min-height:0;">
           <div class="row-between">
             <span class="mono" style="font-size:11px;font-weight:800;color:var(--accent-text);">Alerts</span>
-            <button type="button" id="btnClearNotifications" class="mini-btn mono" style="color:#ef4444;">Clear all</button>
+            <button type="button" id="btnClearNotifications" class="mini-btn mono" style="color:#ef4444;">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+              <span>Clear all</span>
+            </button>
           </div>
           <div id="notificationsList" class="scroll-list mono">
             <div style="font-size:11px;color:var(--text-dim);text-align:center;padding:18px 0;">No alerts yet</div>
@@ -1773,7 +1969,7 @@ details.setup-card:has(#skinsGrid){display:none}
 
       <!-- TAB 5: SETTINGS (COLLAPSIBLE CARDS FOR DEVICES, DSP FILTERS & THEMES) -->
       <section id="tabSetup" class="tab-pane hidden">
-        <div class="card"><label for="nameSet">Your name</label><input id="nameSet" maxlength="12" class="field-input"><button type="button" id="nameSave" class="mini-btn mini-btn-active">Save name</button></div>
+        <div class="card"><label for="nameSet">Your name</label><input id="nameSet" maxlength="12" class="field-input"><button type="button" id="nameSave" class="mini-btn mini-btn-active"><svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span id="nameSaveLabel">Save name</span></button></div>
         <details class="card setup-card">
           <summary class="setup-summary">
             <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.1em;">Microphone and speaker</span>
@@ -1785,7 +1981,10 @@ details.setup-card:has(#skinsGrid){display:none}
           <div class="setup-body">
             <div class="row-between">
               <span class="mono" style="font-size:10px;color:var(--text-dim);">Choose devices</span>
-              <button type="button" id="btnRefreshDevices" class="mini-btn mono" style="color:var(--accent-text);">Find devices</button>
+              <button type="button" id="btnRefreshDevices" class="mini-btn mono" style="color:var(--accent-text);">
+                <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+                <span>Find devices</span>
+              </button>
             </div>
             <label for="micSelect" class="visually-hidden">Microphone Input</label>
             <select id="micSelect" class="mono field-select">
@@ -2012,7 +2211,7 @@ details.setup-card:has(#skinsGrid){display:none}
         role: "NONE",
         activeTab: "RADIO",
         theme: "tactical",
-        mode: "dark",
+        mode: "light",
         rideCode: "",
         peerId: freshPeerId(),
         hostLogicalId: null,
@@ -2187,6 +2386,7 @@ details.setup-card:has(#skinsGrid){display:none}
         voiceTargetStatus: document.getElementById("voiceTargetStatus"),
         btnPrimaryTx: document.getElementById("btnPrimaryTx"),
         btnDisconnect: document.getElementById("btnDisconnect"),
+        btnDisconnectLabel: document.getElementById("btnDisconnectLabel"),
         txMainLabel: document.getElementById("txMainLabel"),
         txSubLabel: document.getElementById("txSubLabel"),
         micIconLive: document.getElementById("micIconLive"),
@@ -2221,8 +2421,10 @@ details.setup-card:has(#skinsGrid){display:none}
         document.documentElement.setAttribute("data-mode", m);
 
         const isLight = (m === "light");
-        el.themeIcon.textContent = isLight ? "☾" : "☀";
-        el.themeLabel.textContent = isLight ? "NIGHT" : "DAY";
+        el.themeIcon.innerHTML = isLight
+          ? `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>`
+          : `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`;
+        el.themeLabel.textContent = isLight ? "Night" : "Day";
         el.themeModeBadge.textContent = `${t.toUpperCase()} • ${isLight ? "DAY" : "NIGHT"}`;
         if (el.metaThemeColor) {
           el.metaThemeColor.setAttribute("content", THEME_COLORS[t][m]);
@@ -2241,10 +2443,10 @@ details.setup-card:has(#skinsGrid){display:none}
       try {
         applyThemeAndMode(
           localStorage.getItem("mototalkie_theme_style") || localStorage.getItem("biketalk_theme_style") || "tactical",
-          localStorage.getItem("mototalkie_theme_mode") || localStorage.getItem("biketalk_theme_mode") || "dark"
+          localStorage.getItem("mototalkie_theme_mode") || localStorage.getItem("biketalk_theme_mode") || "light"
         );
       } catch (_) {
-        applyThemeAndMode("tactical", "dark");
+        applyThemeAndMode("tactical", "light");
       }
 
       el.btnToggleTheme.addEventListener("click", () => {
@@ -2272,6 +2474,7 @@ details.setup-card:has(#skinsGrid){display:none}
           state.unreadChats = 0;
           el.navChatBadge.classList.add("hidden");
           el.navChatBadge.textContent = "0";
+          scrollChatToBottom();
         }
         if (tabName === "ALERTS") {
           state.unreadAlerts = 0;
@@ -3763,6 +3966,13 @@ details.setup-card:has(#skinsGrid){display:none}
         if ([...el.chatTargetSelect.options].some(o => o.value === prevChat)) el.chatTargetSelect.value = prevChat;
       }
 
+      function scrollChatToBottom() {
+        if (!el.chatMessages) return;
+        const doScroll = () => { el.chatMessages.scrollTop = el.chatMessages.scrollHeight; };
+        doScroll();
+        requestAnimationFrame(doScroll);
+      }
+
       function appendChatMessage(senderName, text, isPrivate, isMe, isQuickCard) {
         if (el.chatMessages.children.length === 1 && el.chatMessages.firstElementChild.dataset.empty === "1") {
           el.chatMessages.innerHTML = "";
@@ -3782,7 +3992,7 @@ details.setup-card:has(#skinsGrid){display:none}
         row.appendChild(author);
         row.appendChild(body);
         el.chatMessages.appendChild(row);
-        el.chatMessages.scrollTop = el.chatMessages.scrollHeight;
+        scrollChatToBottom();
       }
 
       function handlePeerDataPacket(msg, fallbackPeerId) {
@@ -4339,7 +4549,7 @@ details.setup-card:has(#skinsGrid){display:none}
         session.remoteDescSet = true;
         el.lcdMainCode.textContent = state.rideCode || "DIR-P2P";
         el.roleBadge.textContent = "RX UNIT";
-        el.btnDisconnect.textContent = "Leave group";
+        if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave group";
         el.activeHostShareBar.classList.add("hidden");
         el.btnJumpToQr.classList.add("hidden");
         setQrDrawerOpen(false);
@@ -4519,7 +4729,7 @@ details.setup-card:has(#skinsGrid){display:none}
           el.lcdMainCode.textContent = cleanCode;
           el.roleBadge.textContent = "RX UNIT";
           el.statusText.textContent = "Connecting…";
-          el.btnDisconnect.textContent = "Leave group";
+          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave group";
           el.activeHostShareBar.classList.add("hidden");
           el.btnJumpToQr.classList.add("hidden");
           setQrDrawerOpen(false);
@@ -4926,7 +5136,7 @@ details.setup-card:has(#skinsGrid){display:none}
           el.roleBadge.textContent = "HOST";
           el.statusText.textContent = "Waiting for riders";
           el.statNodes.textContent = "1";
-          el.btnDisconnect.textContent = "CLOSE CHANNEL";
+          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close group";
           renderChannelDeck();
 
           renderQrInto(el.hostQrBox, buildJoinUrl(state.rideCode), 144);
@@ -4977,6 +5187,10 @@ details.setup-card:has(#skinsGrid){display:none}
       });
 
       document.getElementById("btnJoinByCode").addEventListener("click", () => joinDiscoveredRide(el.joinCodeInput.value));
+      el.joinCodeInput.addEventListener("input", () => {
+        const digits = el.joinCodeInput.value.replace(/\D/g, "").slice(0, 4);
+        if (el.joinCodeInput.value !== digits) el.joinCodeInput.value = digits;
+      });
       el.joinCodeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") joinDiscoveredRide(el.joinCodeInput.value); });
       document.getElementById("btnCancelJoin").addEventListener("click", () => disconnectRide(false));
       document.getElementById("btnDisconnect").addEventListener("click", () => {
@@ -5027,31 +5241,177 @@ const R=window.__ride,v=document.getElementById("screenIntercom");let on=false;
 new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=n;R[n?"start":"stop"]().catch(()=>{on=false;});}}).observe(v,{attributes:true,attributeFilter:["class"]});})();
 </script>
 <script>
-(()=>{const $=id=>document.getElementById(id),ride=$("screenIntercom"),tx=$("btnPrimaryTx"),name=$("callsignInput");
-/* saved name */
-const setName=v=>{name.value=v;name.dispatchEvent(new Event("input"));$("nameSet").value=name.value};
-let saved;try{saved=localStorage.getItem("mototalkie_name")}catch(_){}
-setName(saved||name.value);
-$("nameSave").onclick=()=>{const v=$("nameSet").value.trim();if(!v)return;setName(v);try{localStorage.setItem("mototalkie_name",v)}catch(_){}$("nameSave").textContent="Saved"};
-$("nameSet").oninput=()=>$("nameSave").textContent="Save name";
-/* mic chip */
-const chip=document.createElement("button");chip.id="micChip";chip.type="button";
-$("btnToggleTheme").parentElement.before(chip);chip.onclick=()=>tx.click();
-/* who is talking */
-const line=document.createElement("div");line.id="talkLine";$("lcdScreen").append(line);
-/* dropdowns */
-const dds=["voiceTargetSelect","chatTargetSelect","micSelect","speakerSelect"].map($).map(sel=>{const b=document.createElement("button");b.type="button";b.className="dd";sel.after(b);sel.style.display="none";
-b.onclick=()=>{const bg=document.createElement("div"),box=document.createElement("div");bg.id="sheet";bg.append(box);
-[...sel.options].forEach(o=>{const x=document.createElement("button");x.type="button";x.textContent=o.text;x.setAttribute("aria-selected",o.selected);x.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("change",{bubbles:true}));bg.remove();paint()};box.append(x)});
-bg.onclick=e=>{if(e.target===bg)bg.remove()};document.body.append(bg)};return[sel,b]});
-function paint(){
-dds.forEach(([s,b])=>{const t=s.options[s.selectedIndex]?.text||"Choose";if(b.textContent!==t)b.textContent=t});
-const live=!ride.classList.contains("hidden"),on=tx.classList.contains("tx-red-live");
-chip.hidden=!live;chip.classList.toggle("on",on);chip.textContent=tx.classList.contains("tx-muted-host")?"Muted by leader":on?"🎤 Mic on":"🔇 Mic off";
-const t=live?[...(window.__talk||[])]:[];if(live&&on&&parseFloat($("localMeter").style.width)>12)t.push({name:"You"});
-line.textContent=t.length?"🔊 "+t.map(p=>p.name).join(", ")+" talking":"";
-document.querySelectorAll(".roster-item").forEach(r=>r.classList.toggle("talking",t.some(p=>p.id===r.dataset.peer)))}
-setInterval(paint,250);paint()})();
+(() => {
+  const $ = id => document.getElementById(id), ride = $("screenIntercom"), tx = $("btnPrimaryTx"), name = $("callsignInput");
+  const talkBadge = $("lcdTalkBadge"), chatFeed = $("chatMessages");
+
+  /* keep portrait orientation where supported */
+  function lockPortrait() {
+    try {
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock("portrait").catch(() => {});
+      }
+    } catch (_) {}
+  }
+  lockPortrait();
+  document.addEventListener("pointerdown", lockPortrait, { once: true });
+
+  /* keep chat scrolled to latest message when viewport/keyboard resizes */
+  window.addEventListener("resize", () => {
+    const tabChat = $("tabChat");
+    if (chatFeed && tabChat && !tabChat.classList.contains("hidden")) {
+      chatFeed.scrollTop = chatFeed.scrollHeight;
+    }
+  });
+
+  /* saved name */
+  const setName = v => { name.value = v; name.dispatchEvent(new Event("input")); $("nameSet").value = name.value; };
+  let saved; try { saved = localStorage.getItem("mototalkie_name"); } catch (_) {}
+  setName(saved || name.value);
+  const nameSaveLabel = $("nameSaveLabel");
+  $("nameSave").onclick = () => {
+    const v = $("nameSet").value.trim();
+    if (!v) return;
+    setName(v);
+    try { localStorage.setItem("mototalkie_name", v); } catch (_) {}
+    if (nameSaveLabel) nameSaveLabel.textContent = "Saved";
+  };
+  $("nameSet").oninput = () => { if (nameSaveLabel) nameSaveLabel.textContent = "Save name"; };
+
+  /* top-bar mic on/off button with proper SVG icons */
+  const MIC_ON_SVG = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>`;
+  const MIC_OFF_SVG = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M9 9v3a3 3 0 005.12 2.12M15 9.34V4.5a3 3 0 00-5.94-.6M17.94 11.25c0 3.05-2.3 5.56-5.26 5.93M12 18.75v3m-3.75 0h7.5"/></svg>`;
+  const chip = document.createElement("button");
+  chip.id = "micChip";
+  chip.type = "button";
+  const chipIcon = document.createElement("span");
+  chipIcon.style.display = "inline-flex";
+  chipIcon.style.alignItems = "center";
+  const chipText = document.createElement("span");
+  chip.append(chipIcon, chipText);
+  $("btnToggleTheme").parentElement.before(chip);
+  chip.onclick = () => tx.click();
+  let prevChipState = "";
+
+  /* anchored dropdown popover (opens right at the clicked dropdown) */
+  let closeActiveDropdown = null;
+  const dds = ["voiceTargetSelect", "chatTargetSelect", "micSelect", "speakerSelect"].map($).map(sel => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dd";
+    b.setAttribute("aria-haspopup", "listbox");
+    b.setAttribute("aria-expanded", "false");
+    sel.after(b);
+    sel.style.display = "none";
+
+    b.onclick = () => {
+      if (closeActiveDropdown) {
+        const wasSame = closeActiveDropdown.trigger === b;
+        closeActiveDropdown();
+        if (wasSame) return;
+      }
+
+      const overlay = document.createElement("div");
+      overlay.id = "ddOverlay";
+      const menu = document.createElement("div");
+      menu.id = "ddMenu";
+      menu.setAttribute("role", "listbox");
+
+      [...sel.options].forEach(o => {
+        const optBtn = document.createElement("button");
+        optBtn.type = "button";
+        optBtn.setAttribute("role", "option");
+        optBtn.textContent = o.text;
+        optBtn.setAttribute("aria-selected", String(o.selected));
+        optBtn.onclick = () => {
+          sel.value = o.value;
+          sel.dispatchEvent(new Event("change", { bubbles: true }));
+          cleanup();
+          paint();
+        };
+        menu.append(optBtn);
+      });
+
+      const rect = b.getBoundingClientRect();
+      const pad = 8;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const width = Math.min(Math.max(rect.width, 190), vw - pad * 2);
+      const left = Math.min(Math.max(pad, rect.left), vw - width - pad);
+      const spaceBelow = vh - rect.bottom - pad;
+      const spaceAbove = rect.top - pad;
+      const openUp = spaceBelow < 160 && spaceAbove > spaceBelow;
+      const maxH = Math.max(120, Math.min(280, openUp ? spaceAbove - 4 : spaceBelow - 4));
+
+      menu.style.width = width + "px";
+      menu.style.left = left + "px";
+      menu.style.maxHeight = maxH + "px";
+      if (openUp) {
+        menu.style.bottom = (vh - rect.top + 4) + "px";
+      } else {
+        menu.style.top = (rect.bottom + 4) + "px";
+      }
+
+      function onKey(e) { if (e.key === "Escape") cleanup(); }
+      function cleanup() {
+        overlay.remove();
+        menu.remove();
+        window.removeEventListener("keydown", onKey);
+        window.removeEventListener("resize", cleanup);
+        b.setAttribute("aria-expanded", "false");
+        if (closeActiveDropdown === cleanup) closeActiveDropdown = null;
+      }
+      cleanup.trigger = b;
+      closeActiveDropdown = cleanup;
+
+      overlay.onclick = cleanup;
+      window.addEventListener("keydown", onKey);
+      window.addEventListener("resize", cleanup);
+      b.setAttribute("aria-expanded", "true");
+      document.body.append(overlay, menu);
+    };
+    return [sel, b];
+  });
+
+  function paint() {
+    dds.forEach(([s, b]) => {
+      const t = s.options[s.selectedIndex]?.text || "Choose";
+      if (b.textContent !== t) b.textContent = t;
+    });
+    const live = !ride.classList.contains("hidden");
+    const on = tx.classList.contains("tx-red-live");
+    const hostMuted = tx.classList.contains("tx-muted-host");
+    chip.hidden = !live;
+    chip.classList.toggle("on", on);
+
+    const nextChipState = hostMuted ? "host-muted" : on ? "on" : "off";
+    if (prevChipState !== nextChipState) {
+      prevChipState = nextChipState;
+      chipIcon.innerHTML = on ? MIC_ON_SVG : MIC_OFF_SVG;
+      chipText.textContent = hostMuted ? "Muted" : on ? "Mic on" : "Mic off";
+      chip.setAttribute("aria-label", hostMuted ? "Muted by leader" : on ? "Microphone on, tap to mute" : "Microphone off, tap to unmute");
+    }
+
+    const speakers = live ? [...(window.__talk || [])] : [];
+    if (talkBadge) {
+      if (speakers.length > 0) {
+        const names = speakers.map(p => p.name).join(", ");
+        talkBadge.textContent = speakers.length > 1 ? `${speakers.length} talking` : names;
+        talkBadge.classList.remove("hidden");
+      } else {
+        talkBadge.textContent = "";
+        talkBadge.classList.add("hidden");
+      }
+    }
+
+    const activePeerIds = new Set(speakers.map(p => p.id));
+    document.querySelectorAll(".roster-item").forEach(r => r.classList.toggle("talking", activePeerIds.has(r.dataset.peer)));
+  }
+  new MutationObserver(paint).observe(ride, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(paint).observe(tx, { attributes: true, attributeFilter: ["class"] });
+  setInterval(paint, 250);
+  paint();
+})();
 </script>
 <script>
 /* auto-scan while the Join screen is open */

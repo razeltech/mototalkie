@@ -1,8 +1,10 @@
-const CACHE_NAME = "mototalkie-pwa-v15";
+const CACHE_NAME = "mototalkie-pwa-v16";
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./robots.txt",
+  "./sitemap.xml",
   "./icon.svg",
   "./icon-180.png",
   "./icon-192.png",

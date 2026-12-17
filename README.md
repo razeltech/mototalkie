@@ -1,20 +1,14 @@
-# MotoTalkie — Tactical Radio Intercom
+# MotoTalkie — Tactical Radio Intercom (PWA)
 
 Offline-first, peer-to-peer WebRTC motorcycle and group voice intercom built as an installable Progressive Web App (PWA) with a zero-dependency local LAN/Hotspot signaling server.
 
----
+**Live Web App (GitHub Pages):** https://razeltech.github.io/mototalkie/
 
-## Promo Video
+**GitHub Description:** Offline-first P2P WebRTC motorcycle & group radio intercom PWA with local Wi-Fi/hotspot relay, camera QR pairing, and real-time voice DSP filters.
 
-<video src="./promo/MotoTalkie_Promo_Landscape_16x9.mp4" controls width="100%"></video>
-
-- **Landscape (16:9 — LinkedIn & Facebook):** [MotoTalkie_Promo_Landscape_16x9.mp4](./promo/MotoTalkie_Promo_Landscape_16x9.mp4) (`1920x1080`, `26s`)
-- **Portrait (9:16 — Instagram Reels, WhatsApp Status & Facebook Reels):** [MotoTalkie_Promo_Portrait_9x16.mp4](./promo/MotoTalkie_Promo_Portrait_9x16.mp4) (`1080x1920`, `26s`)
-- **Portrait Preview Variant:** [moto-talkie-promo-preview.mp4](./promo/moto-talkie-promo-preview.mp4) (`1080x1920`, `26s`)
-
-**Description:** MotoTalkie turns the phones riders already carry into an offline tactical walkie-talkie for highways, hills, and remote trails — combining local Wi-Fi/hotspot relays, direct camera QR handshakes, Day/Night backlit LCDs, wind-cut voice DSP, one-tap group alerts, and a locked-hold circular Push-To-Talk button across iPhone, iPad, Android, and desktop.
-
-**Tags:** `moto-talkie` `motorcycle-intercom` `offline-walkie-talkie` `webrtc` `p2p-voice` `pwa` `group-riding` `local-wifi` `qr-pairing` `dsp-audio`
+**Repository Branches:**
+- `main`: Pure Progressive Web App (PWA) hosted via GitHub Pages for iOS, iPadOS, Android, and desktop browsers with no app-store install required.
+- `cross-platform`: Native Android / Windows cross-platform companion architecture and native service wrappers.
 
 ---
 
@@ -27,18 +21,16 @@ MotoTalkie automatically selects the best available signaling path without locki
 - **PeerJS Cloud Broker (`vendor/peerjs.min.js`)**: Automatic 4-digit channel discovery and STUN/WebRTC signaling when internet connectivity is available.
 - **Same-Device Local Bus**: `BroadcastChannel` + `localStorage` fallback for multi-tab local testing.
 
-### 5-Tab Tactical Console
-- **RADIO**: Host or scan nearby channels, join via 4-digit channel code, monitor live LCD telemetry (channel code, node count, RTT, TX/RX audio meters), switch between `CONTINUOUS` and `PTT HOLD` transmit modes, and control transmission with a tactile PTT switch.
-- **SQUAD**: Live squad roster, quick voice target selector (`ALL (GROUP)` or individual `@RIDER`), one-tap DM jump, shareable join URL + QR drawer, and Host moderation (`MUTE`, flashing `WARN` siren overlay, and `KICK`).
-- **CHAT**: One-tap tactical quick cards (`PULL OVER`, `FUEL LOW`, `HAZARD`, `WAIT UP`, `SLOW DOWN`, `ALL GOOD`) alongside group and direct text messaging over WebRTC DataChannels and the signaling bus.
-- **ALERTS**: Chronological notifications log with `CLEAR ALL`.
-- **SETTINGS**: Collapsible sections for hardware mic/speaker routing (`SCAN HW` / `setSinkId`), real-time Web Audio **TX/RX Radio Effects & Voice Noise Cancellation**, and **5 Skins with Day & Night Modes** (Green backlit Night LCD / Amber backlit Day LCD).
+### 5-Tab Portrait Console
+- **Talk (`RADIO`)**: Start or join a group via nearby discovery, 4-digit group code, or QR scan; monitor live backlit LCD telemetry (group code, rider count, RTT, TX/RX meters, and inline Friends speaking indicator); toggle microphone mute from the top bar or circular Push-To-Talk (`Always on` / `Hold to talk`).
+- **Riders (`SQUAD`)**: Live squad roster with active-speaker highlight, voice target selector (`Everyone` or individual rider), one-tap DM jump, shareable join URL + QR drawer, and Host moderation (`MUTE`, `WARN`, and `KICK`).
+- **Messages (`CHAT`)**: One-tap quick ride cards (`Pull over`, `Low fuel`, `Danger ahead`, `Wait for me`, `Slow down`, `All good`) alongside group and direct messaging, automatically scrolled to the latest message.
+- **Alerts (`ALERTS`)**: Chronological notifications log with `Clear all`.
+- **Settings (`SETUP`)**: Saved rider name, hardware mic/speaker routing (`Find devices` / `setSinkId`), real-time Web Audio voice effects & noise cancellation, and Day/Night LCD mode toggle (Day mode by default).
 
-### Real-Time TX/RX Radio Effects, Noise Cancellation & Themes
-- **DSP Scope**: Apply effects and noise cancellation to **`TX VOICE`**, **`RX VOICE`**, or **`TX + RX`** simultaneously without dropping active calls.
-- **DSP Presets**: `CLEAN` (Bypass), `WALKIE` (Walkie-Talkie RF bandpass + static + squelch), `TELEPHONY` (Tactical μ-law narrowband field phone), `DEFENCE` (Combat net modulation + crypto chirp tones + static), `VOICE NC` (Speech-focused Voice Noise Cancellation), and `WIND NC` (Highway helmet wind cut + noise gate).
-- **Custom Controls**: High-Pass Wind Cut (`80–600 Hz`), Low-Pass Hiss Cut (`1800–8000 Hz`), Radio Static Noise (`0–40%` carrier-gated hiss & crackle), Noise Gate (`0–35%`), `VOICE NC` (hardware + cascaded rumble cut + presence EQ), `ECHO GUARD` (automatic RX ducking during TX), Dynamics Compressor (`COMP`), and Radio `SQUELCH` tail & Roger/defence chirps.
-- **5 Dual-Mode Themes** (each with Day & Night palettes): `TACTICAL`, `MOTO GP`, `STEALTH`, `RETRO 80s`, and `MIL-SPEC OPS`.
+### Real-Time Voice Effects & Noise Cancellation
+- **Presets**: `Off` (Bypass), `Walkie-talkie` (RF bandpass + static + squelch), `Phone` (narrowband field phone), `Military` (combat net modulation + crypto chirps), `Clear voice` (speech-focused Voice Noise Cancellation), and `Cut wind noise` (highway helmet wind cut + noise gate).
+- **Audio Guards**: Automatic RX ducking (`Stop echo`) and voice boost (`Voice boost`) without dropping active calls.
 
 ---
 
@@ -55,8 +47,11 @@ flowchart LR
 
 ## Quick Start
 
-### 1. Local Wi-Fi / Hotspot LAN Server (Recommended for Offline Group Rides)
-Requires **Node.js** (no `npm install` needed — zero external dependencies):
+### 1. Instant Web App (GitHub Pages PWA)
+Open **https://razeltech.github.io/mototalkie/** on iPhone/iPad (Safari -> Share -> Add to Home Screen), Android Chrome (Install App), or desktop browsers. After the first load, `sw.js` caches all assets locally for offline operation.
+
+### 2. Local Wi-Fi / Hotspot LAN Server (Recommended for Offline Group Rides)
+Requires **Node.js** (zero external dependencies):
 
 ```bash
 node server.js
@@ -66,29 +61,25 @@ By default the server listens on port `8080` (override with `PORT=3000 node serv
 
 > [!IMPORTANT]
 > Mobile browsers require a secure origin (`HTTPS` or `localhost`) to access the microphone and camera (`getUserMedia`).
-> Place `key.pem` and `cert.pem` next to `server.js` to automatically launch in **HTTPS + WSS** mode (`key.pem` / `cert.pem` are ignored by `.gitignore`), or test locally on `http://localhost:8080`.
-
-### 2. Static / HTTPS Hosting (Online + Cached Offline PWA)
-Serve the directory from any static HTTPS host (such as GitHub Pages). On first load, `sw.js` caches all local assets (`index.html`, `manifest.webmanifest`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png`, and `vendor/*`) for offline use.
+> Place `key.pem` and `cert.pem` next to `server.js` to launch in **HTTPS + WSS** mode (`key.pem` / `cert.pem` are ignored by `.gitignore`), or test locally on `http://localhost:8080`.
 
 ### 3. Direct Offline QR / Key Pairing (No Server, No Internet)
-1. **Host** taps `HOST TX` and opens the QR / Offline Pair drawer in the **SQUAD** tab.
-2. **Rider** taps `SCAN RX`, opens `+ OFFLINE QR PAIR`, taps `1. SHOW MY QR`, and lets the Host scan it (`1. SCAN RIDER QR`).
-3. **Rider** scans the Host's answer QR (`2. SCAN HOST QR`) — or exchanges the `BTZ1:` key via `MANUAL KEY FALLBACK` — to establish a direct offline WebRTC audio + chat link.
+1. **Leader** taps **Start a group** and opens **Show code** -> **Connect without internet** in the **Riders** tab.
+2. **Rider** taps **Join a group** -> **Connect without internet** -> **1. Show my code**, and lets the Leader scan it (**1. Scan rider's code**).
+3. **Rider** scans the Leader's reply QR (**2. Scan leader's code**) — or exchanges the invite/reply key via **Camera not working?** — to establish a direct offline WebRTC audio + chat link.
 
 ---
 
-## Project Structure
+## Project Structure (`main` Branch)
 
 | File | Purpose |
 | :--- | :--- |
 | `index.html` | Single-file PWA UI, WebRTC mesh engine, Web Audio DSP pipeline, QR pairing, and signaling client |
 | `server.js` | Zero-dependency HTTP/HTTPS static file server and RFC 6455 WebSocket signaling relay |
-| `sw.js` | Service worker (`mototalkie-pwa-v10`) with network-first + 3s timeout cache fallback |
-| `manifest.webmanifest` | Standalone PWA manifest and theme metadata |
+| `sw.js` | Service worker (`mototalkie-pwa-v16`) with network-first + 3s timeout cache fallback |
+| `manifest.webmanifest` | Standalone portrait PWA manifest and Day-theme metadata |
+| `robots.txt`, `sitemap.xml` | Search engine crawl rules and sitemap for GitHub Pages |
 | `icon.svg`, `icon-*.png` | Vector icon and iOS/Android PNG icons (`180`, `192`, `512`) |
-| `CROSS_PLATFORM_PLAN.md` | Multi-channel architecture and native iOS/Android/Windows development plan |
-| `promo/` | Landscape (`16:9`) and Portrait (`9:16`) promotional MP4 videos |
 | `vendor/peerjs.min.js` | Bundled PeerJS library for offline-capable loading |
 | `vendor/qrcode.min.js` | Bundled QR code generator |
 | `vendor/jsQR.min.js` | Bundled QR code decoder fallback when `BarcodeDetector` is unavailable |
