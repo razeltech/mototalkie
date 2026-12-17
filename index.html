@@ -1552,50 +1552,68 @@
     }
   </style>
 <style id="clean">
-html[data-theme][data-mode="light"]{color-scheme:light;--bg-page:#f3f5f8;--bg-app:#f3f5f8;--bg-card:#ffffff;--bg-input:#ffffff;--bg-nav:#ffffff;--border-app:#d5dbe4;--border-card:#d5dbe4;--border-input:#d5dbe4;--bezel-border:#d5dbe4;--bg-sec:#e8ecf2;--bezel-bg:#e8ecf2;--text-main:#101828;--text-muted:#475467;--text-dim:#475467;--accent:#1456d9;--accent-text:#1456d9;--accent-ink:#fff;--accent-2:#087a46;--accent-2-text:#087a46;--accent-2-ink:#fff;--app-pattern:none;--card-shadow:none;--radius-card:18px;--radius-btn:14px;}
-html[data-theme][data-mode="dark"]{color-scheme:dark;--bg-page:#0c111b;--bg-app:#0c111b;--bg-card:#151c29;--bg-input:#151c29;--bg-nav:#151c29;--border-app:#2e3a4e;--border-card:#2e3a4e;--border-input:#2e3a4e;--bezel-border:#2e3a4e;--bg-sec:#212a3a;--bezel-bg:#212a3a;--text-main:#f2f4f7;--text-muted:#a9b4c6;--text-dim:#a9b4c6;--accent:#6ea2ff;--accent-text:#6ea2ff;--accent-ink:#08111f;--accent-2:#4ade93;--accent-2-text:#4ade93;--accent-2-ink:#062014;--app-pattern:none;--card-shadow:none;--radius-card:18px;--radius-btn:14px;}
+html[data-theme][data-mode="light"]{color-scheme:light;--bg-page:#f2f2f7;--bg-app:#f2f2f7;--bg-card:#ffffff;--bg-input:#f2f2f7;--bg-nav:rgba(255,255,255,0.92);--border-app:rgba(60,60,67,0.16);--border-card:rgba(60,60,67,0.12);--border-input:rgba(60,60,67,0.18);--bezel-border:rgba(60,60,67,0.14);--bg-sec:#e5e5ea;--bezel-bg:#e5e5ea;--text-main:#1c1c1e;--text-muted:#6c6c70;--text-dim:#8e8e93;--accent:#007aff;--accent-text:#0066d6;--accent-ink:#ffffff;--accent-2:#16a34a;--accent-2-text:#15803d;--accent-2-ink:#ffffff;--app-pattern:none;--card-shadow:0 1px 2px rgba(0,0,0,0.04);--radius-card:14px;--radius-btn:11px;}
+html[data-theme][data-mode="dark"]{color-scheme:dark;--bg-page:#090b10;--bg-app:#0b0e14;--bg-card:#161a23;--bg-input:#1f2532;--bg-nav:rgba(22,26,35,0.92);--border-app:rgba(255,255,255,0.1);--border-card:rgba(255,255,255,0.08);--border-input:rgba(255,255,255,0.14);--bezel-border:rgba(255,255,255,0.12);--bg-sec:#232938;--bezel-bg:#232938;--text-main:#f5f5f7;--text-muted:#a1a1aa;--text-dim:#8e8e93;--accent:#0a84ff;--accent-text:#409cff;--accent-ink:#ffffff;--accent-2:#22c55e;--accent-2-text:#4ade80;--accent-2-ink:#052e16;--app-pattern:none;--card-shadow:none;--radius-card:14px;--radius-btn:11px;}
 
-body,.mono:not(.radio-lcd *):not(.warn-overlay *),button,input,select,textarea{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;letter-spacing:0!important}
-html[data-theme] .app-shell,html[data-theme] .card,html[data-theme] .bottom-nav{clip-path:none!important;background-image:none!important;box-shadow:none!important}
-.card{border:1px solid var(--border-card)!important;border-radius:18px!important;background:var(--bg-card)!important}
-.tel-code{font-size:34px!important;font-variant-numeric:tabular-nums}
-.mini-btn,.tactile-btn,.field-input,.field-select,.quick-card-btn,.mode-tab,.btn-hangup{min-height:48px;font-size:14px!important;border-radius:14px!important}
-.quick-card-btn{min-height:56px}
-.nav-btn{font-size:12px!important;min-height:58px}
-.card span,.card summary,.card label{font-size:max(13px,1em)}
-html[data-theme] .circle-actions-row{flex-direction:column;gap:12px}
+body,.mono:not(.radio-lcd *):not(.warn-overlay *),button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;letter-spacing:-0.01em!important}
+html[data-theme] .app-shell,html[data-theme] .card,html[data-theme] .bottom-nav{clip-path:none!important;background-image:none!important}
+.top-bar{min-height:calc(46px + env(safe-area-inset-top));background:var(--bg-nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.unit-id-text{font-size:15px!important;font-weight:700!important}
+.radio-lcd{margin:8px 12px 0;padding:10px 12px;border-radius:14px!important;gap:6px}
+.tel-code{font-size:28px!important;font-variant-numeric:tabular-nums;letter-spacing:0.12em!important}
+.tel-sub{font-size:12px!important}
+.app-viewport{padding:8px 12px;gap:8px}
+.tab-pane{gap:8px}
+.card{border:1px solid var(--border-card)!important;border-radius:14px!important;background:var(--bg-card)!important;padding:10px 12px;gap:8px;box-shadow:var(--card-shadow)!important}
+.mini-btn{min-height:32px;padding:0 10px;font-size:12px!important;font-weight:600!important;border-radius:9px!important;box-shadow:none!important}
+.tactile-btn,.field-input,.field-select,.btn-hangup{min-height:40px;font-size:14px!important;border-radius:11px!important;box-shadow:none!important}
+.field-input{padding:8px 11px}
+.quick-cards-grid{gap:6px}
+.quick-card-btn{min-height:36px;padding:6px 4px;font-size:12px!important;font-weight:600!important;border-radius:10px!important}
+.mode-switch{padding:3px;border-radius:11px!important}
+.mode-tab{min-height:32px;padding:5px 8px;font-size:12px!important;font-weight:600!important;border-radius:8px!important}
+.bottom-nav{background:var(--bg-nav);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nav-btn{font-size:10px!important;font-weight:600!important;min-height:46px;padding:4px 2px;gap:2px}
+.card span,.card summary,.card label{font-size:13px}
+html[data-theme] .circle-actions-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 0}
 html[data-theme] .circle-bezel-sm{width:100%;height:auto;padding:0;border:0;background:none;box-shadow:none}
-html[data-theme] .circle-btn-sm{width:100%;height:88px;border-radius:18px;flex-direction:row;gap:14px;font-size:18px;border:1px solid var(--border-card);box-shadow:none;background:var(--bg-card);color:var(--text-main)}
-html[data-theme] .circle-btn-sm.circle-host{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.circle-btn-sm span{font-size:18px!important}
-html[data-theme] .ptt-outer-ring{width:min(58vw,230px);height:min(58vw,230px);border-radius:50%;border:10px solid var(--border-card);background:none;box-shadow:none;animation:none}
+html[data-theme] .circle-btn-sm{width:100%;height:54px;border-radius:14px;flex-direction:row;gap:8px;font-size:15px;font-weight:700;border:1px solid var(--border-card);box-shadow:none;background:var(--bg-card);color:var(--text-main)}
+html[data-theme] .circle-btn-sm.circle-host{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.circle-btn-sm svg{width:20px;height:20px}
+.circle-btn-sm span{font-size:15px!important;font-weight:700!important}
+html[data-theme] .ptt-outer-ring{width:min(48vw,194px);height:min(48vw,194px);border-radius:50%;border:7px solid var(--border-card);background:none;box-shadow:none;animation:none}
 html[data-theme] .ptt-outer-ring.on-air{border-color:var(--accent-2)}
 html[data-theme] .tx-circle{width:100%;height:100%;border-radius:50%;border:0;box-shadow:none;background:var(--bg-sec);color:var(--text-main)}
 html[data-theme] .tx-circle.tx-red-live{background:var(--accent-2);color:var(--accent-2-ink)}
-html[data-theme] .tx-circle.tx-muted-host{background:#b42318;color:#fff}
-#txMainLabel{font-size:22px!important}#txSubLabel{font-size:14px!important}
+html[data-theme] .tx-circle.tx-muted-host{background:#dc2626;color:#fff}
+#txMainLabel{font-size:17px!important;font-weight:700!important}#txSubLabel{font-size:11px!important;font-weight:600!important}
 /* advanced controls stay in the engine, hidden from riders */
 #skinsGrid,#dspScopeGrid,.dsp-slider-row,#btnToggleComp,#btnToggleSquelch{display:none!important}
 details.setup-card:has(#skinsGrid){display:none}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 
-.mini-btn,.tactile-btn,.chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
-.icon-svg{width:15px;height:15px;flex-shrink:0}
-.icon-svg-sm{width:13px;height:13px;flex-shrink:0}
-#micChip{margin-left:auto;margin-right:4px;min-height:34px;padding:0 11px;border-radius:99px;border:0;font-weight:800;font-size:12px;color:#fff;background:#b42318;display:inline-flex;align-items:center;gap:5px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.mini-btn,.tactile-btn,.chip-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px}
+.icon-svg{width:16px;height:16px;flex-shrink:0}
+.icon-svg-sm{width:14px;height:14px;flex-shrink:0}
+.icon-pill{width:34px;height:34px;min-height:34px;padding:0!important;border-radius:999px!important;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+#micChip{margin-left:auto;margin-right:6px;width:34px;height:34px;padding:0;border-radius:999px;border:0;color:#fff;background:#dc2626;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background 0.15s ease,transform 0.1s ease}
+#micChip:active,#btnToggleTheme:active{transform:scale(0.94)}
 #micChip[hidden]{display:none!important}
-#micChip.on{background:#087a46}
-.dd{width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 12px;border-radius:14px;border:1px solid var(--border-input);background:var(--bg-input);color:var(--text-main);font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+#micChip.on{background:#16a34a}
+.dd{width:100%;min-height:36px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;border-radius:10px;border:1px solid var(--border-input);background:var(--bg-input);color:var(--text-main);font-weight:600;font-size:13px;cursor:pointer;text-align:left}
 .dd::after{content:"";width:12px;height:12px;flex-shrink:0;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E") no-repeat center / contain}
-#ddOverlay{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,0.22)}
-#ddMenu{position:fixed;z-index:100;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border-card);border-radius:14px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,0.24)}
-#ddMenu button{width:100%;min-height:44px;text-align:left;padding:8px 12px;border:0;border-radius:10px;background:none;color:var(--text-main);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
+#ddOverlay{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,0.18)}
+#ddMenu{position:fixed;z-index:100;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border-card);border-radius:12px;padding:5px;box-shadow:0 12px 32px rgba(0,0,0,0.22)}
+#ddMenu button{width:100%;min-height:40px;text-align:left;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--text-main);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer}
 #ddMenu button:hover{background:var(--bg-sec)}
-#ddMenu button[aria-selected="true"]{background:var(--bg-sec);font-weight:800;color:var(--accent-text)}
-#ddMenu button[aria-selected="true"]::after{content:"Active";font-size:11px;font-weight:700;color:var(--accent-2-text)}
-.roster-item.talking{outline:3px solid var(--accent-2)}
-.roster-item.talking::after{content:"Talking now";font-size:11px;font-weight:800;color:var(--accent-2-text)}
-.ptt-stage{min-height:160px}
+#ddMenu button[aria-selected="true"]{background:var(--bg-sec);font-weight:700;color:var(--accent-text)}
+#ddMenu button[aria-selected="true"]::after{content:"Active";font-size:11px;font-weight:600;color:var(--accent-2-text)}
+.roster-item.talking{outline:2px solid var(--accent-2)}
+.roster-item.talking::after{content:"Talking";font-size:11px;font-weight:700;color:var(--accent-2-text)}
+.ptt-stage{min-height:140px;gap:8px}
+.quick-voice-bar{margin:6px 12px 0;padding:4px 8px;border-radius:11px!important}
+.voice-bar-label{font-size:12px!important;font-weight:600!important;letter-spacing:0!important}
+.intercom-foot .btn-hangup,.intercom-foot #btnJumpToQr{height:38px!important;min-height:38px!important;font-size:13px!important}
 </style>
 </head>
 <body>
@@ -1629,9 +1647,9 @@ details.setup-card:has(#skinsGrid){display:none}
         <span id="unitIdLabel" class="mono unit-id-text">Rider</span>
       </div>
       <div class="row-wrap" style="flex-wrap:nowrap;">
-        <button type="button" id="btnToggleTheme" class="mono chip-btn" aria-label="Toggle Day or Night Mode">
+        <button type="button" id="btnToggleTheme" class="mono chip-btn icon-pill" aria-label="Switch to Night mode" title="Switch to Night mode">
           <span id="themeIcon" aria-hidden="true" style="display:inline-flex;align-items:center;"></span>
-          <span id="themeLabel">Night</span>
+          <span id="themeLabel" class="visually-hidden">Night</span>
         </button>
       </div>
     </header>
@@ -1731,24 +1749,24 @@ details.setup-card:has(#skinsGrid){display:none}
         <div id="screenHome" class="tab-pane">
           <div class="card">
             <div class="row-between">
-              <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.1em;">Your name</span>
-              <span id="homeVoiceInfo" class="mono" style="font-size:10px;color:var(--text-dim);"></span>
+              <span class="mono" style="font-size:12px;font-weight:700;color:var(--text-muted);">Name</span>
+              <span id="homeVoiceInfo" class="mono" style="font-size:11px;color:var(--text-dim);"></span>
             </div>
-            <label for="callsignInput" class="visually-hidden">Unit Callsign</label>
-            <input id="callsignInput" type="text" maxlength="12" placeholder="Name, e.g. Arjun" class="mono field-input" style="color:var(--accent-text);text-transform:uppercase;" />
+            <label for="callsignInput" class="visually-hidden">Name</label>
+            <input id="callsignInput" type="text" maxlength="12" placeholder="e.g. Arjun" class="mono field-input" style="color:var(--accent-text);text-transform:uppercase;" />
           </div>
 
           <div class="circle-actions-row">
             <div class="circle-bezel-sm">
               <button type="button" id="btnGoCreate" class="circle-btn-sm circle-host">
-                <svg width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
-                <span class="mono">Start a group</span>
+                <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z"/></svg>
+                <span class="mono">Start</span>
               </button>
             </div>
             <div class="circle-bezel-sm">
               <button type="button" id="btnGoJoin" class="circle-btn-sm circle-scan">
-                <svg width="28" height="28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--accent-2-text);" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <span class="mono">Join a group</span>
+                <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--accent-2-text);" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                <span class="mono">Join</span>
               </button>
             </div>
           </div>
@@ -1758,37 +1776,37 @@ details.setup-card:has(#skinsGrid){display:none}
         <div id="screenJoin" class="tab-pane hidden">
           <div class="card">
             <div class="row-between">
-              <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);">Groups nearby</span>
+              <span class="mono" style="font-size:12px;font-weight:700;color:var(--text-muted);">Nearby</span>
               <button type="button" id="btnScanRides" class="mini-btn mono" style="color:var(--accent-2-text);">
                 <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
-                <span>Search</span>
+                <span>Scan</span>
               </button>
             </div>
-            <div id="discoveredList" style="display:flex;flex-direction:column;gap:8px;min-height:44px;justify-content:center;">
-              <div class="mono" style="font-size:11px;color:var(--text-dim);text-align:center;">Searching…</div>
+            <div id="discoveredList" style="display:flex;flex-direction:column;gap:6px;min-height:36px;justify-content:center;">
+              <div class="mono" style="font-size:12px;color:var(--text-dim);text-align:center;">Scanning…</div>
             </div>
           </div>
 
           <div class="card">
             <div class="row-between">
-              <label for="joinCodeInput" class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);">Enter 4-digit group code</label>
+              <label for="joinCodeInput" class="mono" style="font-size:12px;font-weight:700;color:var(--text-muted);">Group code</label>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <input id="joinCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1234" class="mono field-input code-input" style="flex:1;min-width:0;" />
-              <button type="button" id="btnJoinByCode" class="tactile-btn btn-emerald mono" style="padding:10px 18px;font-size:13px;flex-shrink:0;">
+              <input id="joinCodeInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" class="mono field-input code-input" style="flex:1;min-width:0;" />
+              <button type="button" id="btnJoinByCode" class="tactile-btn btn-emerald mono" style="padding:0 16px;flex-shrink:0;">
                 <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
                 <span>Join</span>
               </button>
             </div>
-            <button type="button" id="btnJoinScanQr" class="mini-btn mono" style="width:100%;min-height:42px;color:var(--accent-text);">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/></svg>
-              <span>Or scan group QR code</span>
+            <button type="button" id="btnJoinScanQr" class="mini-btn mono" style="width:100%;color:var(--accent-text);">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z"/></svg>
+              <span>Scan QR</span>
             </button>
           </div>
 
           <details id="offlineJoinDetails" class="card">
-            <summary class="mono" style="cursor:pointer;font-size:10px;font-weight:800;color:var(--accent-2-text);">
-              Connect without internet
+            <summary class="mono" style="cursor:pointer;font-size:12px;font-weight:700;color:var(--accent-2-text);">
+              Offline QR
             </summary>
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -1828,31 +1846,31 @@ details.setup-card:has(#skinsGrid){display:none}
         <div id="screenIntercom" class="tab-pane hidden" style="flex:1;">
           <div class="mode-switch" role="group" aria-label="Transmit Mode">
             <button type="button" id="btnModeContinuous" aria-pressed="true" class="mono mode-tab mode-tab-live">Always on</button>
-            <button type="button" id="btnModePtt" aria-pressed="false" class="mono mode-tab">Hold to talk</button>
+            <button type="button" id="btnModePtt" aria-pressed="false" class="mono mode-tab">Hold</button>
           </div>
 
           <div class="ptt-stage">
             <div id="pttOuterRing" class="ptt-outer-ring on-air">
               <button type="button" id="btnPrimaryTx" class="tx-circle tx-red-live">
                 <div class="tx-cap-inner">
-                  <svg id="micIconLive" aria-hidden="true" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
-                  <svg id="micIconMuted" aria-hidden="true" class="hidden" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z"/></svg>
-                  <span id="txMainLabel" class="mono" style="font-size:13px;font-weight:800;letter-spacing:0.1em;">Mic on</span>
-                  <span id="txSubLabel" class="mono" style="font-size:9px;font-weight:700;opacity:0.9;">Tap to mute</span>
+                  <svg id="micIconLive" aria-hidden="true" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>
+                  <svg id="micIconMuted" aria-hidden="true" class="hidden" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.531V19.94a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.506-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.395C2.806 8.757 3.63 8.25 4.51 8.25H6.75z"/></svg>
+                  <span id="txMainLabel" class="mono">On</span>
+                  <span id="txSubLabel" class="mono" style="opacity:0.85;">Tap to mute</span>
                 </div>
               </button>
             </div>
-            <div id="voiceTargetStatus" class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.1em;">Talking to everyone</div>
+            <div id="voiceTargetStatus" class="mono" style="font-size:11px;font-weight:600;color:var(--text-muted);">Everyone</div>
           </div>
 
           <div class="intercom-foot">
-            <button type="button" id="btnJumpToQr" class="tactile-btn btn-amber mono hidden" style="padding:0 14px;font-size:11px;height:42px;min-height:42px;">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
+            <button type="button" id="btnJumpToQr" class="tactile-btn btn-amber mono hidden" style="padding:0 12px;">
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z"/></svg>
               <span>Invite</span>
             </button>
             <button type="button" id="btnDisconnect" class="btn-hangup mono" style="display:inline-flex;align-items:center;justify-content:center;gap:6px;">
-              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
-              <span id="btnDisconnectLabel">Leave group</span>
+              <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
+              <span id="btnDisconnectLabel">Leave</span>
             </button>
           </div>
         </div>
@@ -1864,13 +1882,13 @@ details.setup-card:has(#skinsGrid){display:none}
           <div class="row-between">
             <span class="mono" style="font-size:11px;font-weight:800;color:var(--text-muted);">CH <strong id="activeHostCodeText" style="color:var(--accent-text);">----</strong></span>
             <div class="row-wrap">
-              <button type="button" id="btnCopyJoinLink" class="mini-btn mono" style="color:var(--accent-2-text);">
+              <button type="button" id="btnCopyJoinLink" class="mini-btn mono" style="color:var(--accent-2-text);" aria-label="Copy invite link">
                 <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 011.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 00-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 01-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5a3.375 3.375 0 00-3.375-3.375H9.75"/></svg>
-                <span>Copy link</span>
+                <span>Copy</span>
               </button>
               <button type="button" id="btnToggleActiveQr" aria-expanded="false" aria-controls="activeQrDrawer" class="mini-btn mono" style="color:var(--accent-text);">
                 <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z"/></svg>
-                <span>Show code</span>
+                <span>QR</span>
               </button>
             </div>
           </div>
@@ -1909,8 +1927,8 @@ details.setup-card:has(#skinsGrid){display:none}
 
         <div id="rosterCard" class="card" style="flex:1;min-height:0;">
           <div class="row-between">
-            <span id="rosterCountBadge" class="mono" style="font-size:11px;font-weight:800;color:var(--accent-2-text);">SQUAD • 1 ONLINE</span>
-            <button type="button" id="btnVoiceAll" class="mini-btn mini-btn-active mono">Talk to everyone</button>
+            <span id="rosterCountBadge" class="mono" style="font-size:12px;font-weight:700;color:var(--accent-2-text);">Riders · 1</span>
+            <button type="button" id="btnVoiceAll" class="mini-btn mini-btn-active mono">All</button>
           </div>
           <div id="connectedUsersList" class="scroll-list"></div>
         </div>
@@ -1920,32 +1938,31 @@ details.setup-card:has(#skinsGrid){display:none}
       <section id="tabChat" class="tab-pane hidden">
         <div class="card" style="flex:1;min-height:0;">
           <div class="row-between">
-            <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);">Messages</span>
+            <span class="mono" style="font-size:12px;font-weight:700;color:var(--text-muted);">Chat</span>
             <label for="chatTargetSelect" class="visually-hidden">Chat Recipient</label>
-            <select id="chatTargetSelect" class="mono field-select" style="width:auto;padding:5px 10px;font-size:10px;">
-              <option value="ALL">To everyone</option>
+            <select id="chatTargetSelect" class="mono field-select" style="width:auto;padding:5px 10px;font-size:12px;">
+              <option value="ALL">Everyone</option>
             </select>
           </div>
 
           <div class="quick-cards-grid" id="quickCardsGrid">
             <button type="button" class="quick-card-btn mono" data-card="PULL OVER">Pull over</button>
             <button type="button" class="quick-card-btn mono" data-card="FUEL LOW">Low fuel</button>
-            <button type="button" class="quick-card-btn mono" data-card="HAZARD AHEAD">Danger ahead</button>
-            <button type="button" class="quick-card-btn mono" data-card="WAIT UP">Wait for me</button>
-            <button type="button" class="quick-card-btn mono" data-card="SLOW DOWN">Slow down</button>
+            <button type="button" class="quick-card-btn mono" data-card="HAZARD AHEAD">Hazard</button>
+            <button type="button" class="quick-card-btn mono" data-card="WAIT UP">Wait up</button>
+            <button type="button" class="quick-card-btn mono" data-card="SLOW DOWN">Slow</button>
             <button type="button" class="quick-card-btn mono" data-card="ALL GOOD">All good</button>
           </div>
 
           <div id="chatMessages" class="chat-feed mono">
-            <div data-empty="1" style="font-size:10px;color:var(--text-dim);text-align:center;">No messages yet</div>
+            <div data-empty="1" style="font-size:12px;color:var(--text-dim);text-align:center;">No messages yet</div>
           </div>
 
           <div style="display:flex;gap:6px;flex-shrink:0;">
-            <label for="chatInput" class="visually-hidden">Type chat message</label>
-            <input id="chatInput" type="text" maxlength="160" placeholder="Type a message" class="mono field-input" style="padding:9px 10px;" />
-            <button type="button" id="btnSendChat" class="tactile-btn btn-emerald mono" style="padding:0 14px;font-size:12px;min-height:48px;">
+            <label for="chatInput" class="visually-hidden">Message</label>
+            <input id="chatInput" type="text" maxlength="160" placeholder="Message" class="mono field-input" />
+            <button type="button" id="btnSendChat" class="tactile-btn btn-emerald mono" style="padding:0 13px;flex-shrink:0;" aria-label="Send message" title="Send">
               <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
-              <span>Send</span>
             </button>
           </div>
         </div>
@@ -1955,10 +1972,10 @@ details.setup-card:has(#skinsGrid){display:none}
       <section id="tabAlerts" class="tab-pane hidden">
         <div class="card" style="flex:1;min-height:0;">
           <div class="row-between">
-            <span class="mono" style="font-size:11px;font-weight:800;color:var(--accent-text);">Alerts</span>
-            <button type="button" id="btnClearNotifications" class="mini-btn mono" style="color:#ef4444;">
+            <span class="mono" style="font-size:12px;font-weight:700;color:var(--accent-text);">Alerts</span>
+            <button type="button" id="btnClearNotifications" class="mini-btn mono" style="color:#dc2626;">
               <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
-              <span>Clear all</span>
+              <span>Clear</span>
             </button>
           </div>
           <div id="notificationsList" class="scroll-list mono">
@@ -1969,21 +1986,27 @@ details.setup-card:has(#skinsGrid){display:none}
 
       <!-- TAB 5: SETTINGS (COLLAPSIBLE CARDS FOR DEVICES, DSP FILTERS & THEMES) -->
       <section id="tabSetup" class="tab-pane hidden">
-        <div class="card"><label for="nameSet">Your name</label><input id="nameSet" maxlength="12" class="field-input"><button type="button" id="nameSave" class="mini-btn mini-btn-active"><svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span id="nameSaveLabel">Save name</span></button></div>
+        <div class="card">
+          <label for="nameSet" style="font-weight:700;color:var(--text-muted);">Name</label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="nameSet" maxlength="12" class="field-input" style="flex:1;min-width:0;">
+            <button type="button" id="nameSave" class="mini-btn mini-btn-active" style="min-height:40px;padding:0 12px;"><svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><span id="nameSaveLabel">Save</span></button>
+          </div>
+        </div>
         <details class="card setup-card">
           <summary class="setup-summary">
-            <span class="mono" style="font-size:10px;font-weight:800;color:var(--text-muted);letter-spacing:0.1em;">Microphone and speaker</span>
+            <span class="mono" style="font-size:12px;font-weight:700;color:var(--text-muted);">Audio devices</span>
             <span class="row-wrap" style="gap:6px;">
-              <span id="setupDevicesBadge" class="mono" style="font-size:10px;font-weight:800;color:var(--accent-text);">Automatic</span>
+              <span id="setupDevicesBadge" class="mono" style="font-size:11px;font-weight:600;color:var(--accent-text);">Auto</span>
               <svg class="setup-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </span>
           </summary>
           <div class="setup-body">
             <div class="row-between">
-              <span class="mono" style="font-size:10px;color:var(--text-dim);">Choose devices</span>
+              <span class="mono" style="font-size:12px;color:var(--text-dim);">Input &amp; output</span>
               <button type="button" id="btnRefreshDevices" class="mini-btn mono" style="color:var(--accent-text);">
                 <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
-                <span>Find devices</span>
+                <span>Scan</span>
               </button>
             </div>
             <label for="micSelect" class="visually-hidden">Microphone Input</label>
@@ -2016,11 +2039,11 @@ details.setup-card:has(#skinsGrid){display:none}
 
             <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;" id="dspPresetGrid">
               <button type="button" class="mini-btn mini-btn-amber mono" data-dsp-preset="BYPASS">Off</button>
-              <button type="button" class="mini-btn mono" data-dsp-preset="WALKIE">Walkie-talkie</button>
+              <button type="button" class="mini-btn mono" data-dsp-preset="WALKIE">Walkie</button>
               <button type="button" class="mini-btn mono" data-dsp-preset="TELEPHONY">Phone</button>
-              <button type="button" class="mini-btn mono" data-dsp-preset="DEFENCE">Military</button>
-              <button type="button" class="mini-btn mono" data-dsp-preset="VOICE_NC">Clear voice</button>
-              <button type="button" class="mini-btn mono" data-dsp-preset="WIND">Cut wind noise</button>
+              <button type="button" class="mini-btn mono" data-dsp-preset="DEFENCE">Tactical</button>
+              <button type="button" class="mini-btn mono" data-dsp-preset="VOICE_NC">Clear</button>
+              <button type="button" class="mini-btn mono" data-dsp-preset="WIND">Wind cut</button>
             </div>
 
             <div class="dsp-slider-row">
@@ -2117,7 +2140,7 @@ details.setup-card:has(#skinsGrid){display:none}
       <button type="button" class="nav-btn mono" data-tab="CHAT" id="navBtnChat" disabled>
         <span id="navChatBadge" class="nav-badge alert hidden">0</span>
         <svg width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
-        <span>Messages</span>
+        <span>Chat</span>
       </button>
 
       <button type="button" class="nav-btn mono" data-tab="ALERTS" id="navBtnAlerts">
@@ -2422,9 +2445,14 @@ details.setup-card:has(#skinsGrid){display:none}
 
         const isLight = (m === "light");
         el.themeIcon.innerHTML = isLight
-          ? `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>`
-          : `<svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`;
+          ? `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>`
+          : `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>`;
         el.themeLabel.textContent = isLight ? "Night" : "Day";
+        if (el.btnToggleTheme) {
+          const tip = isLight ? "Switch to Night mode" : "Switch to Day mode";
+          el.btnToggleTheme.setAttribute("aria-label", tip);
+          el.btnToggleTheme.setAttribute("title", tip);
+        }
         el.themeModeBadge.textContent = `${t.toUpperCase()} • ${isLight ? "DAY" : "NIGHT"}`;
         if (el.metaThemeColor) {
           el.metaThemeColor.setAttribute("content", THEME_COLORS[t][m]);
@@ -3903,7 +3931,7 @@ details.setup-card:has(#skinsGrid){display:none}
 
       function updateVoiceTargetSelect() {
         const prev = state.voiceTarget || "ALL";
-        el.voiceTargetSelect.innerHTML = `<option value="ALL">ALL (GROUP)</option>`;
+        el.voiceTargetSelect.innerHTML = `<option value="ALL">Everyone</option>`;
         state.peers.forEach((peer) => {
           const vOpt = document.createElement("option");
           vOpt.value = peer.peerId;
@@ -3921,9 +3949,9 @@ details.setup-card:has(#skinsGrid){display:none}
         state.voiceTarget = targetId || "ALL";
         syncOutgoingTrackToPeers();
         const label = state.voiceTarget === "ALL"
-          ? "ALL (GROUP)"
-          : "@" + (state.peers.get(state.voiceTarget)?.callsign || "RIDER");
-        el.voiceTargetStatus.textContent = `VOICE → ${label}`;
+          ? "Everyone"
+          : (state.peers.get(state.voiceTarget)?.callsign || "Rider");
+        el.voiceTargetStatus.textContent = label;
         el.lcdTargetLabel.textContent = state.voiceTarget === "ALL" ? "NODES / RTT" : `Talking to ${label}`;
         el.btnVoiceAll.classList.toggle("mini-btn-active", state.voiceTarget === "ALL");
         if (el.voiceTargetSelect && [...el.voiceTargetSelect.options].some(o => o.value === state.voiceTarget)) {
@@ -3940,8 +3968,8 @@ details.setup-card:has(#skinsGrid){display:none}
       el.voiceTargetSelect.addEventListener("change", () => {
         const next = el.voiceTargetSelect.value || "ALL";
         setVoiceTarget(next);
-        const label = next === "ALL" ? "GROUP (ALL)" : "@" + (state.peers.get(next)?.callsign || "RIDER");
-        showBanner(`VOICE → ${label}`, false, false);
+        const label = next === "ALL" ? "Everyone" : (state.peers.get(next)?.callsign || "Rider");
+        el.voiceTargetStatus.textContent = label;
       });
 
       function openDmWithPeer(peerId) {
@@ -3956,7 +3984,7 @@ details.setup-card:has(#skinsGrid){display:none}
       function updateChatTargets() {
         updateVoiceTargetSelect();
         const prevChat = el.chatTargetSelect.value || "ALL";
-        el.chatTargetSelect.innerHTML = `<option value="ALL">TO: GROUP (ALL)</option>`;
+        el.chatTargetSelect.innerHTML = `<option value="ALL">Everyone</option>`;
         state.peers.forEach((peer) => {
           const cOpt = document.createElement("option");
           cOpt.value = peer.peerId;
@@ -4388,8 +4416,8 @@ details.setup-card:has(#skinsGrid){display:none}
         if (state.forceMutedByHost) {
           el.pttOuterRing.classList.remove("on-air");
           el.btnPrimaryTx.className = "tx-circle tx-muted-host";
-          el.txMainLabel.textContent = "Muted by leader";
-          el.txSubLabel.textContent = "Please wait";
+          el.txMainLabel.textContent = "Muted";
+          el.txSubLabel.textContent = "By host";
           el.micIconLive.classList.add("hidden");
           el.micIconMuted.classList.remove("hidden");
           return;
@@ -4398,13 +4426,13 @@ details.setup-card:has(#skinsGrid){display:none}
         if (state.txMode === "CONTINUOUS") {
           if (isTransmitting) {
             el.btnPrimaryTx.className = "tx-circle tx-red-live";
-            el.txMainLabel.textContent = "Mic on";
+            el.txMainLabel.textContent = "On";
             el.txSubLabel.textContent = "Tap to mute";
             el.micIconLive.classList.remove("hidden");
             el.micIconMuted.classList.add("hidden");
           } else {
             el.btnPrimaryTx.className = "tx-circle tx-red-standby";
-            el.txMainLabel.textContent = "Mic off";
+            el.txMainLabel.textContent = "Muted";
             el.txSubLabel.textContent = "Tap to talk";
             el.micIconLive.classList.add("hidden");
             el.micIconMuted.classList.remove("hidden");
@@ -4412,16 +4440,16 @@ details.setup-card:has(#skinsGrid){display:none}
         } else {
           if (isTransmitting) {
             el.btnPrimaryTx.className = "tx-circle tx-red-live pressed";
-            el.txMainLabel.textContent = "Talking";
-            el.txSubLabel.textContent = "Let go to stop";
+            el.txMainLabel.textContent = "Live";
+            el.txSubLabel.textContent = "Release";
             el.micIconLive.classList.remove("hidden");
             el.micIconMuted.classList.add("hidden");
           } else {
             el.btnPrimaryTx.className = "tx-circle tx-red-standby";
-            el.txMainLabel.textContent = "Hold to talk";
-            el.txSubLabel.textContent = "Press and hold";
-            el.micIconLive.classList.add("hidden");
-            el.micIconMuted.classList.remove("hidden");
+            el.txMainLabel.textContent = "Hold";
+            el.txSubLabel.textContent = "Press & hold";
+            el.micIconLive.classList.remove("hidden");
+            el.micIconMuted.classList.add("hidden");
           }
         }
       }
@@ -4549,7 +4577,7 @@ details.setup-card:has(#skinsGrid){display:none}
         session.remoteDescSet = true;
         el.lcdMainCode.textContent = state.rideCode || "DIR-P2P";
         el.roleBadge.textContent = "RX UNIT";
-        if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave group";
+        if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave";
         el.activeHostShareBar.classList.add("hidden");
         el.btnJumpToQr.classList.add("hidden");
         setQrDrawerOpen(false);
@@ -4729,7 +4757,7 @@ details.setup-card:has(#skinsGrid){display:none}
           el.lcdMainCode.textContent = cleanCode;
           el.roleBadge.textContent = "RX UNIT";
           el.statusText.textContent = "Connecting…";
-          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave group";
+          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Leave";
           el.activeHostShareBar.classList.add("hidden");
           el.btnJumpToQr.classList.add("hidden");
           setQrDrawerOpen(false);
@@ -4945,10 +4973,10 @@ details.setup-card:has(#skinsGrid){display:none}
         state.forceMutedByHost = false;
         state.isPttPressed = false;
         state.voiceTarget = "ALL";
-        if (el.voiceTargetSelect) el.voiceTargetSelect.innerHTML = `<option value="ALL">ALL (GROUP)</option>`;
+        if (el.voiceTargetSelect) el.voiceTargetSelect.innerHTML = `<option value="ALL">Everyone</option>`;
         state.unreadChats = 0;
         el.navChatBadge.classList.add("hidden");
-        el.voiceTargetStatus.textContent = "VOICE → ALL (GROUP)";
+        el.voiceTargetStatus.textContent = "Everyone";
         el.lcdTargetLabel.textContent = "NODES / RTT";
         setTxMode("CONTINUOUS");
         el.chatMessages.innerHTML = `<div data-empty="1" style="font-size:10px;color:var(--text-dim);text-align:center;">NO MESSAGES YET</div>`;
@@ -5136,7 +5164,7 @@ details.setup-card:has(#skinsGrid){display:none}
           el.roleBadge.textContent = "HOST";
           el.statusText.textContent = "Waiting for riders";
           el.statNodes.textContent = "1";
-          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close group";
+          if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close";
           renderChannelDeck();
 
           renderQrInto(el.hostQrBox, buildJoinUrl(state.rideCode), 144);
@@ -5276,19 +5304,14 @@ new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=
     try { localStorage.setItem("mototalkie_name", v); } catch (_) {}
     if (nameSaveLabel) nameSaveLabel.textContent = "Saved";
   };
-  $("nameSet").oninput = () => { if (nameSaveLabel) nameSaveLabel.textContent = "Save name"; };
+  $("nameSet").oninput = () => { if (nameSaveLabel) nameSaveLabel.textContent = "Save"; };
 
-  /* top-bar mic on/off button with proper SVG icons */
-  const MIC_ON_SVG = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>`;
-  const MIC_OFF_SVG = `<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M9 9v3a3 3 0 005.12 2.12M15 9.34V4.5a3 3 0 00-5.94-.6M17.94 11.25c0 3.05-2.3 5.56-5.26 5.93M12 18.75v3m-3.75 0h7.5"/></svg>`;
+  /* top-bar mic on/off button (icon-only iOS pill) */
+  const MIC_ON_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"/></svg>`;
+  const MIC_OFF_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18M9 9v3a3 3 0 005.12 2.12M15 9.34V4.5a3 3 0 00-5.94-.6M17.94 11.25c0 3.05-2.3 5.56-5.26 5.93M12 18.75v3m-3.75 0h7.5"/></svg>`;
   const chip = document.createElement("button");
   chip.id = "micChip";
   chip.type = "button";
-  const chipIcon = document.createElement("span");
-  chipIcon.style.display = "inline-flex";
-  chipIcon.style.alignItems = "center";
-  const chipText = document.createElement("span");
-  chip.append(chipIcon, chipText);
   $("btnToggleTheme").parentElement.before(chip);
   chip.onclick = () => tx.click();
   let prevChipState = "";
@@ -5387,9 +5410,10 @@ new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=
     const nextChipState = hostMuted ? "host-muted" : on ? "on" : "off";
     if (prevChipState !== nextChipState) {
       prevChipState = nextChipState;
-      chipIcon.innerHTML = on ? MIC_ON_SVG : MIC_OFF_SVG;
-      chipText.textContent = hostMuted ? "Muted" : on ? "Mic on" : "Mic off";
-      chip.setAttribute("aria-label", hostMuted ? "Muted by leader" : on ? "Microphone on, tap to mute" : "Microphone off, tap to unmute");
+      chip.innerHTML = on ? MIC_ON_SVG : MIC_OFF_SVG;
+      const label = hostMuted ? "Muted by host" : on ? "Mic on — tap to mute" : "Mic off — tap to unmute";
+      chip.setAttribute("aria-label", label);
+      chip.setAttribute("title", label);
     }
 
     const speakers = live ? [...(window.__talk || [])] : [];
