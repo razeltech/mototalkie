@@ -47,6 +47,13 @@ for (const file of fs.readdirSync(javaSrc)) {
 }
 
 if (fs.existsSync(resSrc)) {
+  // Remove Capacitor's default splash.png across drawable* so drawable/splash.xml does not collide
+  for (const sub of fs.readdirSync(resDst)) {
+    if (sub === "drawable" || sub.startsWith("drawable-")) {
+      const defSplash = path.join(resDst, sub, "splash.png");
+      if (fs.existsSync(defSplash)) fs.unlinkSync(defSplash);
+    }
+  }
   for (const sub of fs.readdirSync(resSrc)) {
     const srcDir = path.join(resSrc, sub);
     if (!fs.statSync(srcDir).isDirectory()) continue;
