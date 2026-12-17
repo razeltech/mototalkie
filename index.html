@@ -1901,8 +1901,9 @@ details.setup-card:has(#skinsGrid){display:none}
               </button>
             </div>
           </div>
-          <div id="activeQrDrawer" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px;border-top:1px solid var(--border-card);">
+          <div id="activeQrDrawer" class="hidden" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--border-card);">
             <div id="hostQrBox" class="qr-box"></div>
+            <span id="hostQrUrlText" class="mono" style="font-size:11px;font-weight:600;color:var(--text-muted);text-align:center;word-break:break-all;"></span>
             <details id="offlineHostDetails" style="width:100%;border-top:1px solid var(--border-card);padding-top:8px;">
               <summary class="mono" style="cursor:pointer;font-size:10px;font-weight:800;color:var(--accent-text);">
                 Connect without internet
@@ -2205,6 +2206,7 @@ details.setup-card:has(#skinsGrid){display:none}
     if (window.Capacitor && window.Capacitor.getPlatform() === "android") {
       window.__ride = window.Capacitor.registerPlugin("Ride");
       window.__hubUrl = "ws://127.0.0.1:8765";
+      window.__joinBaseUrl = "https://mototalkie.local:8765";
       window.__advertise = (code) => window.__ride.advertise({ code });
     }
   </script>
@@ -2830,7 +2832,9 @@ details.setup-card:has(#skinsGrid){display:none}
           || host === "app.mototalkie.local"
           || host === "localhost"
           || host === "127.0.0.1";
-        const base = isNativeContainer ? "https://razeltech.github.io/mototalkie/" : window.location.href;
+        const base = window.__joinBaseUrl
+          ? (window.__joinBaseUrl.replace(/\/$/, "") + "/")
+          : (isNativeContainer ? "https://mototalkie.local:8765/" : window.location.href);
         const joinUrl = new URL(base);
         joinUrl.searchParams.set("join", code);
         return joinUrl.toString();
@@ -4641,6 +4645,13 @@ details.setup-card:has(#skinsGrid){display:none}
           const raw = (decoded || "").trim();
           const urlMatch = raw.match(/[?&]join=(\d{4})/);
           if (urlMatch) {
+            try {
+              const scanned = new URL(raw);
+              if (!window.__ride && scanned.origin !== window.location.origin && isPrivateLanHost(scanned.hostname)) {
+                window.location.href = raw;
+                return;
+              }
+            } catch (_) {}
             el.joinCodeInput.value = urlMatch[1];
             joinDiscoveredRide(urlMatch[1]);
           } else if (/^\d{4}$/.test(raw)) {
@@ -5188,7 +5199,19 @@ details.setup-card:has(#skinsGrid){display:none}
           if (el.btnDisconnectLabel) el.btnDisconnectLabel.textContent = "Close";
           renderChannelDeck();
 
-          renderQrInto(el.hostQrBox, buildJoinUrl(state.rideCode), 144);
+          const joinUrl = buildJoinUrl(state.rideCode);
+          renderQrInto(el.hostQrBox, joinUrl, 144);
+          const qrUrlLabel = document.getElementById("hostQrUrlText");
+          if (qrUrlLabel) {
+            qrUrlLabel.textContent = joinUrl;
+            if (window.__ride && typeof window.__ride.getLanIp === "function") {
+              Promise.resolve(window.__ride.getLanIp()).then(ip => {
+                if (ip && ip !== "127.0.0.1") {
+                  qrUrlLabel.textContent = `${joinUrl} (or https://${ip}:8765/?join=${state.rideCode})`;
+                }
+              }).catch(() => {});
+            }
+          }
           el.activeHostShareBar.classList.remove("hidden");
           el.btnJumpToQr.classList.remove("hidden");
           const isOffline = !navigator.onLine;
@@ -5459,12 +5482,13 @@ new MutationObserver(()=>{const n=!v.classList.contains("hidden");if(n!==on){on=
 })();
 </script>
 <script>
-/* auto-scan while the Join screen is open */
-(()=>{const R=window.__ride;if(!R)return;const $=id=>document.getElementById(id),join=$("screenJoin"),home=$("screenHome"),local="ws://127.0.0.1:8765";let busy=false;
+/* auto-scan while the Join screen is open (or waiting for host as client) */
+(()=>{const R=window.__ride;if(!R)return;const $=id=>document.getElementById(id),join=$("screenJoin"),ride=$("screenIntercom"),home=$("screenHome"),local="ws://127.0.0.1:8765";let busy=false;
 const use=u=>{if(window.__hubUrl!==u){window.__hubUrl=u;window.__reconnectHub()}};
 setInterval(async()=>{if(!home.classList.contains("hidden"))return use(local);
-if(join.classList.contains("hidden")||busy)return;busy=true;
-try{const{ip}=await R.find();if(ip&&!join.classList.contains("hidden"))use("ws://"+ip+":8765")}catch(_){}busy=false},500)})();
+const waitingClient=!ride.classList.contains("hidden")&&window.__hubUrl===local&&$("roleBadge")?.textContent!=="HOST"&&($("statNodes")?.textContent==="0"||$("statNodes")?.textContent==="1");
+if((join.classList.contains("hidden")&&!waitingClient)||busy)return;busy=true;
+try{const{ip}=await R.find();if(ip&&home.classList.contains("hidden"))use("ws://"+ip+":8765")}catch(_){}busy=false},500)})();
 </script>
 </body>
 </html>
