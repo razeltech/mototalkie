@@ -121,6 +121,38 @@ public class Hub {
     return "application/octet-stream";
   }
 
+  private static class PrefixedSocket extends Socket {
+    private final Socket inner;
+    private final InputStream in;
+
+    PrefixedSocket(Socket inner, int firstByte) throws IOException {
+      this.inner = inner;
+      PushbackInputStream pb = new PushbackInputStream(inner.getInputStream(), 1);
+      pb.unread(firstByte);
+      this.in = pb;
+    }
+
+    @Override public InputStream getInputStream() { return in; }
+    @Override public OutputStream getOutputStream() throws IOException { return inner.getOutputStream(); }
+    @Override public InetAddress getInetAddress() { return inner.getInetAddress(); }
+    @Override public InetAddress getLocalAddress() { return inner.getLocalAddress(); }
+    @Override public int getPort() { return inner.getPort(); }
+    @Override public int getLocalPort() { return inner.getLocalPort(); }
+    @Override public SocketAddress getRemoteSocketAddress() { return inner.getRemoteSocketAddress(); }
+    @Override public SocketAddress getLocalSocketAddress() { return inner.getLocalSocketAddress(); }
+    @Override public boolean isConnected() { return inner.isConnected(); }
+    @Override public boolean isClosed() { return inner.isClosed(); }
+    @Override public boolean isInputShutdown() { return inner.isInputShutdown(); }
+    @Override public boolean isOutputShutdown() { return inner.isOutputShutdown(); }
+    @Override public int getSoTimeout() throws SocketException { return inner.getSoTimeout(); }
+    @Override public void setSoTimeout(int timeout) throws SocketException { inner.setSoTimeout(timeout); }
+    @Override public boolean getTcpNoDelay() throws SocketException { return inner.getTcpNoDelay(); }
+    @Override public void setTcpNoDelay(boolean on) throws SocketException { inner.setTcpNoDelay(on); }
+    @Override public void shutdownInput() throws IOException { inner.shutdownInput(); }
+    @Override public void shutdownOutput() throws IOException { inner.shutdownOutput(); }
+    @Override public void close() throws IOException { inner.close(); }
+  }
+
   private void serve(Socket rawSock) {
     Client c = new Client();
     Socket activeSock = rawSock;
@@ -131,9 +163,9 @@ public class Hub {
 
       InputStream inStream;
       OutputStream outStream;
-      if (first == 0x16 && sslFactory != null && Build.VERSION.SDK_INT >= 29) {
-        ByteArrayInputStream consumed = new ByteArrayInputStream(new byte[] { (byte) first });
-        SSLSocket sslSock = (SSLSocket) sslFactory.createSocket(rawSock, consumed, true);
+      if (first == 0x16 && sslFactory != null) {
+        String host = rawSock.getInetAddress() != null ? rawSock.getInetAddress().getHostAddress() : "mototalkie.local";
+        SSLSocket sslSock = (SSLSocket) sslFactory.createSocket(new PrefixedSocket(rawSock, first), host, rawSock.getPort(), true);
         sslSock.setUseClientMode(false);
         sslSock.startHandshake();
         activeSock = sslSock;
